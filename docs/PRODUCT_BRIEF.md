@@ -2,7 +2,9 @@
 
 **Revision 1 | December 22, 2026**
 
-*Public edition, prepared 2026-12-22. Markdown formatting was restored and references to private circumstances were removed before this brief entered the public repository. No requirement changed. See D-003 in `docs/DECISIONS.md`.*
+*Public edition, prepared 2026-12-22. Markdown formatting was restored and references to private circumstances were removed before this brief entered the public repository. See D-003 in `docs/DECISIONS.md`.*
+
+*Reconciled with `docs/DECISIONS.md` on 2026-12-22: article URLs (D-008), light and dark appearance (D-011), the scope of the em-dash rule and how David is described (D-015), and the list of remaining verification items. Where the two documents differ, the decision log is the later word.*
 
 This brief supersedes conflicting decisions in the December 18, 2026 Revision 2 project handoff. The handoff is a private working document and is not part of this repository. The professional positioning and editorial principles it established are restated here.
 
@@ -25,13 +27,13 @@ The site is not an online CV, commercial landing page, personal branding funnel 
 
 Present David as an experienced software developer and mathematical problem solver whose principal commercial application domain has been municipal finance.
 
-Do not frame him as a newcomer to software engineering.
+Do not frame him as a newcomer to software engineering, and do not describe him as a mathematician. Describe his software development experience and his background in mathematical optimization and Operations Research.
 
 Convey intellectual curiosity, engineering judgment, breadth and personality through actual work and specific examples. Avoid generic branding language, inflated claims and unnecessary technology inventories.
 
 David writes his own articles. AI may assist with research, organization, factual verification and editorial review, but should not generate article prose by default.
 
-Do not use em dashes in professional-facing copy. Preserve David's authorial choices in his personal writing.
+Do not use em dashes in professional-facing website prose. The restriction does not apply to engineering documentation, commit messages or David's own articles, where his authorial choices are preserved.
 
 Guiding principles:
 
@@ -56,7 +58,7 @@ The masthead links to Home. Primary navigation is Projects, Writing and About.
 
 Hide Writing navigation and empty writing sections until at least one article is published. An article is not required for launch.
 
-Use stable, human-readable article slugs without dates in the URL. This is the recommended convention pending final proprietor confirmation. Every published article must display its publication date. Support an optional last-updated date for substantive revisions.
+Use stable, human-readable article slugs without dates in the URL. Every published article must display its publication date. Support an optional displayed last-updated date for substantive revisions. Both dates are maintained explicitly in frontmatter, not derived from Git history.
 
 ## 4. Homepage
 
@@ -121,7 +123,7 @@ Design characteristics:
 - Subtle borders and horizontal rules where useful.
 - Wider canvas for the project grid than for article bodies.
 - Responsive layouts, accessible contrast and keyboard navigation.
-- Light and dark appearance following system preference, if straightforward.
+- Light and dark appearance, following system preference by default, with a simple manual override.
 
 Avoid gradients, glass effects, heavy shadows, gratuitous animation, floating technology logos, decorative pull quotes and other distractions associated with generic AI-generated websites.
 
@@ -300,11 +302,9 @@ Five initial projects supersede the previous four-project launch collection.
 
 ### Remaining verification and review
 
-- Final confirmation of undated article URLs.
-- Current Railway Websites capabilities and configuration.
-- Current Formspree account and form configuration.
-- Feasibility of simple local preview from `private-personal-brand`.
-- Actual repository organization and initialization state.
+- Railway trigger-branch setting for a Website service, to be confirmed in the dashboard when the service is created (D-006).
+- Creation of the Pivot Rule form in Formspree (D-009).
+- Implementation of the local draft desk, if it stays small (D-010).
 - Final logo geometry, fonts, palette and spacing.
 - Repository-verified project content and suitable imagery.
 
