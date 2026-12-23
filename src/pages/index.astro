@@ -14,7 +14,6 @@ const recent = (await getArticles()).slice(0, 3);
 <Base description={page.data.description}>
   <section class="intro" data-provisional={page.data.provisional ? '' : undefined}>
     {page.data.provisional && <p class="provisional">Provisional text for template review.</p>}
-    {page.data.eyebrow && <p class="label">{page.data.eyebrow}</p>}
     <h1>{page.data.title}</h1>
     <div class="prose">
       <Content />

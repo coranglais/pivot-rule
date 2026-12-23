@@ -240,12 +240,19 @@ main {
   max-width: var(--measure);
 }
 
+/* The homepage introduction is deliberately modest: the name is a heading of
+   about 29px and the text is ordinary body size. Neither dominates the page. */
 .intro h1 {
-  max-width: 24ch;
+  margin-bottom: 0.75rem;
+  font-size: clamp(1.625rem, 1.5rem + 0.6vw, 1.8125rem);
 }
 .intro .prose {
   font-family: var(--font-sans);
-  font-size: 1.1875rem;
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+.intro .prose p {
+  margin-bottom: 0.9rem;
 }
 
 .provisional {

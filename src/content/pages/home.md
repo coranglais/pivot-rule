@@ -1,8 +1,8 @@
 ---
-title: Software developer with a background in mathematical optimization and Operations Research.
-eyebrow: David de la Nuez
-description: The technical portfolio and developer blog of David de la Nuez, a software developer with a background in mathematical optimization and Operations Research.
-provisional: true
+title: David de la Nuez
+description: David de la Nuez is a software developer with a background in mathematical optimization and operations research. Pivot Rule is a home for his independent software projects and technical writing.
 ---
 
-Pivot Rule is a home for selected software projects and technical writing. This introduction is a stand-in. The final text will be reviewed separately.
+I'm a software developer with a background in mathematical optimization and operations research. I've spent over twenty years developing analytical software, primarily in municipal finance.
+
+Pivot Rule is a home for my independent software projects and technical writing.

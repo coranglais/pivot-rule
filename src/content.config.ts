@@ -58,8 +58,6 @@ const pages = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string().max(280),
-    // Homepage only: the line above the title.
-    eyebrow: z.string().optional(),
     provisional: z.boolean().default(false),
   }),
 });
