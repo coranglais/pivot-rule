@@ -236,3 +236,85 @@ documentation and commit messages as well, which went further than the brief.
 Site copy does not call David a mathematician. It describes his software
 development experience and his background in mathematical optimization and
 Operations Research. Final homepage and About copy is reviewed separately.
+
+## D-016 — Provisional text cannot be published
+
+2026-12-22
+
+The templates were built before the final project and page text existed, so
+`main` holds stand-in text. Content that is a stand-in carries
+`provisional: true` in its frontmatter, and its pages are marked in the built
+HTML. `npm run build`, which is what Railway runs, fails while any such page
+exists. `npm run build:review` reports them and passes, and is what CI runs on
+`main`.
+
+This makes "do not deploy the placeholders" a property of the build instead of
+something to remember. It also bounds the exception in D-006: if Railway builds
+`main` once while the service is being connected, that build fails for as long
+as any text is provisional.
+
+## D-017 — The analyzer fails on hints, not only on warnings
+
+2026-12-22
+
+HR-019 (analyzer-clean) asks for zero warnings. The obvious setting,
+`astro check --minimumFailingSeverity warning`, does not deliver that. A file
+written to test the gate, containing an unused import, an unused variable,
+unreachable code and a call to a deprecated function, produced six lines that
+`astro check` labels "warning". It tallied them as "0 warnings, 6 hints" and
+exited 0 (Astro 7.5.3, @astrojs/check 0.9.12, checked 2026-12-22).
+
+With `--minimumFailingSeverity hint` the same file exits 1. The gate therefore
+uses `hint`. This is stricter than the rule's wording and is the only setting
+that fails on everything the tool itself calls a warning.
+
+## D-018 — A strict Content-Security-Policy, and what follows from it
+
+2026-12-22
+
+`public/_headers` allows scripts, styles, fonts and images only from the site
+itself, and form posts only to Formspree. It is the policy already in use on
+David's personal site. Consequences accepted with it:
+
+- Stylesheets are never inlined into pages (`build.inlineStylesheets: 'never'`).
+- The two scripts, for the theme control and the contact form, are plain files
+  in `public/`, loaded with a `src` attribute. They are not type-checked.
+- Code blocks have no syntax highlighting. Astro's built-in highlighter colors
+  code with inline style attributes, which the policy blocks. Plain monochrome
+  code also suits the book-like page. Class-based highlighting could be added
+  later without loosening the policy.
+- The build's output check fails on any inline script or style, so a later
+  change cannot quietly break the policy.
+
+Railway applying `_headers` to a Website is documented (docs.railway.com/websites,
+checked 2026-12-22) and has not yet been observed for this site.
+
+## D-019 — Review aids exist only on the development server
+
+2026-12-22
+
+Two things help review and must never be published: the sample articles in
+`fixtures/writing/`, and the `/review/` page that compares the candidate marks,
+typefaces and accent colors.
+
+The sample articles are read only when the site runs in `fixtures` mode
+(`npm run dev:fixtures`). In every other mode the writing collection is
+`src/content/writing/`. The review page asks for its paths only on the
+development server, so a build writes no such page, and its alternative
+typefaces are linked from `node_modules` instead of imported, so a build copies
+none of their files. The output check fails if a `/review/` page ever appears.
+
+## D-020 — Typefaces are installed from npm and served from the site
+
+2026-12-22
+
+The working pairing is Source Serif 4 with Source Sans 3, both under the SIL
+Open Font License, installed as `@fontsource-variable` packages. The lockfile
+pins them, the build needs no network access to a font service, and no
+visitor's request goes to a third party. The pairing itself remains subject to
+the prototype review in D-005; Literata with Public Sans is the alternative on
+the review page.
+
+The default social sharing image is deferred until the mark is chosen, because
+it would be drawn from the mark. Pages carry titles, descriptions and the other
+sharing metadata without an image until then.

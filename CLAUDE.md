@@ -8,6 +8,16 @@ Requirements are in `docs/PRODUCT_BRIEF.md`. Decisions are in
 `docs/DECISIONS.md`, which is append-only: a reversal is a new entry that begins
 "Supersedes: D-0nn".
 
+## Commands
+
+- `npm run build:review` must pass before any commit that touches code or
+  content: analyzer with nothing reported, build, and the output check.
+- `npm run build` is the publishing build and also fails on provisional text.
+  Do not make it pass by removing `provisional: true` from text David has not
+  approved as final.
+- Set `ASTRO_TELEMETRY_DISABLED=1` when running Astro commands.
+- No inline script or style in any page (D-018). The output check enforces it.
+
 ## Publication
 
 - Production deploys from the `deploy` branch only (HR-004,

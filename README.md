@@ -4,33 +4,121 @@ Source for [pivotrule.com](https://pivotrule.com), the technical portfolio and
 developer blog of David de la Nuez. The name comes from mathematical
 optimization: a pivot rule decides which step the simplex method takes next.
 
-**Status, 2026-12-22:** this repository holds the project's foundation
-documents and safeguards. The website itself has not been built yet, and
+**Status, 2026-12-22:** the site's foundation is built and runs locally. Project
+and page text is provisional, the design alternatives are awaiting review, and
 nothing is deployed.
 
 ## What is here
 
 | Path | Purpose |
 |---|---|
+| `src/content/` | The site's text, in Markdown: `projects/`, `writing/`, `pages/` |
+| `src/content.config.ts` | What frontmatter each kind of content must have |
+| `src/pages/`, `src/layouts/`, `src/components/` | Templates |
+| `src/styles/global.css` | The whole stylesheet: colors, typefaces, layout |
+| `src/lib/mark.ts` | The geometry of the mark, used by the masthead and the favicon |
+| `src/site.config.ts` | Site name, chosen mark, Formspree form ID, footer links |
+| `public/` | Files served as they are: two small scripts and the response headers |
+| `fixtures/` | Sample articles for viewing the writing templates. Never published |
+| `scripts/verify-dist.mjs` | Checks the built site before it can be published |
 | `docs/PRODUCT_BRIEF.md` | What the site is for and what it must do |
 | `docs/DECISIONS.md` | Decisions and their reasoning, append-only |
 | `docs/house-rules/` | The working agreements this project follows, copied from [coranglais/house-rules](https://github.com/coranglais/house-rules) at `v2.1` |
 | `CLAUDE.md` | Instructions for AI coding agents working in this repository |
-| `.githooks/` | Git hooks kept in the repository |
+| `.githooks/`, `.github/workflows/` | The commit subject check, locally and in CI |
 | `LICENSE`, `LICENSE-CONTENT.md` | Licensing, summarized below |
 
 ## Setting up a clone
 
-Run this once in each clone, on each machine:
+Node 24 is required (`engines` in `package.json`). Then, once per clone:
 
 ```
+npm ci
 git config core.hooksPath .githooks
 ```
 
-It activates the `commit-msg` hook, which rejects a commit whose subject is not
-a [Conventional Commit](https://www.conventionalcommits.org/). Git does not
-activate hooks from a repository by default, so a new clone has no check until
-this is run.
+The second line activates the `commit-msg` hook, which rejects a commit whose
+subject is not a [Conventional Commit](https://www.conventionalcommits.org/).
+Git does not activate hooks from a repository by default, so a new clone has no
+local check until this is run. CI runs the same check regardless.
+
+## Working locally
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | The site at http://localhost:4321/, as it would be published: Writing appears only if an article exists |
+| `npm run dev:fixtures` | The same, with the sample articles from `fixtures/writing/`, to see the writing templates |
+| `npm run check` | The analyzer alone |
+| `npm run build:review` | Analyzer, build and output check. Provisional text is reported and allowed |
+| `npm run build` | The publishing build. As above, but provisional text fails it |
+| `npm run preview` | Serves the last build from `dist/` |
+
+On the development server only, http://localhost:4321/review/ shows the
+candidate marks, typeface pairings and accent colors side by side in light and
+dark. That page is never built.
+
+The contact form appears on About only on the development server until
+`formspreeId` is set in `src/site.config.ts`.
+
+## Gates
+
+`npm run build` is what Railway runs, so each of these stops a deployment:
+
+1. **Analyzer.** `astro check` must report nothing: no errors, warnings or hints
+   (HR-019, analyzer-clean).
+2. **Schema.** The build fails if any content file's frontmatter is missing a
+   required field or has the wrong type.
+3. **Output check.** `scripts/verify-dist.mjs` fails if provisional text would be
+   published, if a development-only page was built, if Writing pages or the feed
+   exist without an article (or the reverse), if the sitemap or any internal
+   link points at a page that was not built, or if any page carries inline
+   script or style.
+
+CI runs on `main` and `deploy`. On `deploy` it runs the publishing build; on
+`main` it runs `build:review`, so work can continue while text is provisional.
+
+## Adding a project
+
+Create `src/content/projects/<slug>.md`. The slug becomes the address,
+`/projects/<slug>/`.
+
+```yaml
+---
+title: Project name
+summary: What it does and why it exists, in a sentence or two.
+order: 3                  # position in the grid, lowest first
+status: In active use     # optional
+tech: [Python, PostgreSQL]  # optional
+links:                    # optional
+  - label: Repository
+    href: https://github.com/...
+image: ./<slug>.png       # optional; put the file beside the Markdown
+imageAlt: What the image shows   # required when there is an image
+---
+```
+
+The narrative below the frontmatter is ordinary Markdown. While the text is a
+stand-in, add `provisional: true`; remove it when the text is final.
+
+## Publishing an article
+
+Articles are written elsewhere and arrive here finished (D-002). To publish one,
+add `src/content/writing/<slug>.md`. The slug is the permanent address,
+`/writing/<slug>/`, so choose it once.
+
+```yaml
+---
+title: Article title
+description: One or two sentences, used in lists, the feed and link previews.
+published: 2026-12-22     # required, and displayed
+updated: 2027-01-15       # optional; add after a substantive revision
+projects: [shipnotes]     # optional; slugs of related projects
+---
+```
+
+With the first article, the Writing link, the `/writing/` index, the homepage's
+recent writing and `/rss.xml` all appear by themselves. Check with
+`npm run dev`, commit, and publish as below.
 
 ## How changes reach the public
 
@@ -45,6 +133,32 @@ this is run.
 Drafts and editorial notes are kept in a separate private repository and never
 enter this one. The site builds from this repository alone. See D-002 and D-010.
 
+## Things that are not obvious
+
+- **The analyzer's threshold is `hint`, on purpose.** `astro check` prints
+  unused variables, unreachable code and deprecated calls with the word
+  "warning", but counts them as hints. With `--minimumFailingSeverity warning`
+  it printed six such lines and exited 0 (Astro 7.5.3, checked 2026-12-22).
+  Only `hint` makes them fail. See D-017.
+- **No inline script or style anywhere.** `public/_headers` sets a
+  Content-Security-Policy that allows scripts and styles only from the site's
+  own files. That is why `astro.config.mjs` turns off stylesheet inlining and
+  syntax highlighting, and why the two scripts live in `public/` and are loaded
+  with a `src` attribute. See D-018.
+- **Astro reports an empty Writing collection as a warning in the build log.**
+  "The collection "writing" does not exist or is empty" is expected until the
+  first article is published. It is a log line, not an analyzer finding.
+- **Astro sends anonymous usage data** unless told not to. Set
+  `ASTRO_TELEMETRY_DISABLED=1`, or run `npx astro telemetry disable` once per
+  machine. CI sets the variable.
+- **`npm audit` reports five advisories** (2026-12-22), all in `svgo` and its
+  dependencies, which Astro uses at build time on this repository's own files.
+  Nothing from them is served. The offered fix downgrades Astro to version 5.
+- **Screenshots in a chosen color scheme.** Headless Edge follows the system
+  setting. Its `--blink-settings=preferredColorScheme` flag hung on this
+  machine (2026-12-22). Loading the page in an `<iframe>` whose style sets
+  `color-scheme: light` works.
+
 ## Licensing
 
 | Material | Terms |
@@ -52,9 +166,10 @@ enter this one. The site builds from this repository alone. See D-002 and D-010.
 | The website's implementation: source code, templates, stylesheets, scripts, hooks and configuration | MIT License, in `LICENSE` |
 | Writing, project descriptions, branding, images and project documentation | Copyright David de la Nuez, all rights reserved, in `LICENSE-CONTENT.md` |
 | `docs/house-rules/` | CC BY 4.0, adapted from coranglais/house-rules |
+| Typefaces | SIL Open Font License, installed from npm |
 
 `LICENSE` begins with a statement of scope, because the MIT grant does not
-extend to the second and third rows.
+extend to the second, third and fourth rows.
 
 ## Facts checked against external sources
 
@@ -63,7 +178,9 @@ extend to the second and third rows.
 | Railway serves static Websites without a container, free on every plan | 2026-12-22, docs.railway.com/websites and railway.com/pricing |
 | Railway's Hobby plan allows two custom domains per service | 2026-12-22, docs.railway.com/networking/domains/working-with-domains |
 | Railway documents a trigger branch for services in general, and does not mention it for Website services | 2026-12-22, docs.railway.com/deployments/github-autodeploys and docs.railway.com/websites |
+| Railway reads `_headers` from the output directory | 2026-12-22, docs.railway.com/websites |
 | Railway's builder takes the Node version from `engines.node` in `package.json` | 2026-12-22, railpack.com/languages/node |
 | Formspree's free plan: 50 submissions a month, unlimited forms, honeypot, restriction to one domain | 2026-12-22, formspree.io/plans and help.formspree.io |
 | `pivotrule.com` uses Namecheap nameservers and has five MX records for email forwarding | 2026-12-22, public DNS lookup |
 | The current Astro release is 7.5.3 and needs Node 22.23.4 or later | 2026-12-22, npm registry |
+| Current major versions of the CI actions: `actions/checkout` v7, `actions/setup-node` v7 | 2026-12-22, GitHub releases |
