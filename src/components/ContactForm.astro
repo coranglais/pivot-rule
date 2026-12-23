@@ -1,0 +1,73 @@
+---
+// The contact form posts to Formspree, which forwards each message by email.
+// The destination address lives only in the Formspree dashboard.
+//
+// Adapted from the form on David's personal site. Without JavaScript it is an
+// ordinary form post and Formspree shows its own confirmation page. With
+// JavaScript, public/contact.js sends it in place, and a failed send leaves
+// everything the visitor typed where it was.
+import { SITE } from '../site.config';
+
+const configured = SITE.formspreeId !== '';
+const action = configured ? `https://formspree.io/f/${SITE.formspreeId}` : '#';
+---
+
+{
+  !configured && (
+    <p class="provisional">
+      The contact form has no Formspree form ID yet (src/site.config.ts). It is shown here for
+      layout review, cannot send, and is left out of production builds.
+    </p>
+  )
+}
+
+<div id="contact-intro">
+  <slot />
+</div>
+
+<form id="contact-form" action={action} method="POST" aria-labelledby="contact">
+  <div class="field">
+    <label for="name">Your name</label>
+    <input id="name" name="name" type="text" autocomplete="name" required maxlength="120" />
+  </div>
+
+  <div class="field">
+    <label for="email">Your email address</label>
+    <input
+      id="email"
+      name="email"
+      type="email"
+      autocomplete="email"
+      required
+      maxlength="254"
+      inputmode="email"
+      spellcheck="false"
+      autocapitalize="off"
+    />
+  </div>
+
+  <div class="field">
+    <label for="message">Your message</label>
+    <textarea id="message" name="message" required maxlength="5000" rows="7"></textarea>
+  </div>
+
+  <div class="trap" aria-hidden="true">
+    <label for="website">Leave this field empty</label>
+    <input id="website" name="_gotcha" type="text" tabindex="-1" autocomplete="off" />
+  </div>
+
+  <input type="hidden" name="_subject" value="A note from pivotrule.com" />
+
+  <button class="button" type="submit" id="contact-send" disabled={!configured}>Send</button>
+</form>
+
+<p class="status" id="contact-status" role="status" aria-live="polite" tabindex="-1"></p>
+
+<p class="fine-print" id="contact-fine-print">
+  Your note is delivered by{' '}
+  <a href="https://formspree.io/legal/privacy-policy" rel="noopener">Formspree</a>, a form service
+  that passes it along to my inbox and keeps a copy on its servers. Your name and email address are
+  used only so that I can write back.
+</p>
+
+{configured && <script is:inline src="/contact.js" defer />}

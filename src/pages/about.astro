@@ -1,0 +1,37 @@
+---
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { getPage } from '../lib/content';
+import { SITE } from '../site.config';
+
+const page = await getPage('about');
+const { Content } = await render(page);
+
+// Until the Formspree form exists, the contact section appears only on the
+// development server, where its layout can be reviewed.
+const showContact = SITE.formspreeId !== '' || import.meta.env.DEV;
+---
+
+<Base title={page.data.title} description={page.data.description}>
+  <article data-provisional={page.data.provisional ? '' : undefined}>
+    {page.data.provisional && <p class="provisional">Provisional text for template review.</p>}
+    <h1>{page.data.title}</h1>
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+
+  {
+    showContact && (
+      <section class="section narrow" aria-labelledby="contact">
+        <h2 id="contact" tabindex="-1">
+          Contact
+        </h2>
+        <ContactForm>
+          <p>Questions, corrections and conversation are all welcome.</p>
+        </ContactForm>
+      </section>
+    )
+  }
+</Base>
