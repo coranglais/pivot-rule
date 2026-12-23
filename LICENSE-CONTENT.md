@@ -33,7 +33,6 @@ those terms.
 |---|---|---|
 | AI Development House Rules | `docs/house-rules/` | CC BY 4.0. Adapted from coranglais/house-rules (CC BY 4.0), copied at tag `v2.1`, with a one-line provenance header added to `RULES.md`. https://creativecommons.org/licenses/by/4.0/ |
 | Typefaces: Source Serif 4 and Source Sans 3 | Installed from npm (`@fontsource-variable`), not stored in this repository; the build copies the font files into the published site | SIL Open Font License 1.1. https://openfontlicense.org/ |
-| Typefaces under review: Literata and Public Sans | Installed from npm for the development-only review page; not published | SIL Open Font License 1.1 |
 | Software dependencies | Installed from npm, not stored in this repository | Each package's own license |
 
 Any logo or screenshot that belongs to someone else will be listed here when it
