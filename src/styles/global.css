@@ -20,9 +20,11 @@
   --rule: light-dark(#dcd6ca, #3b3630);
   --accent: light-dark(#8a3b2e, #e39b84);
 
-  /* The project grid gets a wider canvas than reading text. */
+  /* The project grid gets a wider canvas than reading text. The measure is
+     about 68 characters of the prose serif. It is fixed in rem, not ch, so
+     headings, rules and text set in other fonts share one column edge. */
   --wide: 60rem;
-  --measure: 68ch;
+  --measure: 42.5rem;
 }
 
 :root[data-theme='light'] {
@@ -60,7 +62,7 @@ h3 {
   font-family: var(--font-serif);
   font-weight: 500;
   line-height: 1.2;
-  text-wrap: balance;
+  text-wrap: pretty;
 }
 
 h1 {
@@ -238,6 +240,9 @@ main {
 
 .narrow {
   max-width: var(--measure);
+}
+hr.narrow {
+  margin-left: 0;
 }
 
 /* The homepage introduction is deliberately modest: the name is a heading of
