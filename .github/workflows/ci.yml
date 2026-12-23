@@ -1,0 +1,59 @@
+name: CI
+
+# Runs on both branches that matter. Railway is set to wait for this workflow,
+# so a failure on `deploy` stops the deployment (HR-020, gates-fail-closed).
+on:
+  push:
+    branches: [main, deploy]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      # The same check as .githooks/commit-msg, which each clone has to opt in
+      # to. Here it cannot be skipped (HR-013, conventional-commits).
+      - name: Check commit subjects
+        env:
+          BEFORE: ${{ github.event.before }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if [ -n "$BASE" ]; then
+            range="$BASE..HEAD"
+          elif [ -n "$BEFORE" ] && git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            range="$BEFORE..HEAD"
+          else
+            range="HEAD"
+          fi
+          status=0
+          for commit in $(git rev-list --no-merges "$range"); do
+            git log -1 --format=%s "$commit" > "$RUNNER_TEMP/subject"
+            sh .githooks/commit-msg "$RUNNER_TEMP/subject" || status=1
+          done
+          exit $status
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: package.json
+          cache: npm
+
+      - run: npm ci
+
+      # `deploy` gets the publishing build, which refuses provisional text.
+      # Everywhere else provisional text is reported and allowed.
+      - name: Build
+        env:
+          ASTRO_TELEMETRY_DISABLED: 1
+        run: |
+          if [ "$GITHUB_REF_NAME" = "deploy" ]; then
+            npm run build
+          else
+            npm run build:review
+          fi
