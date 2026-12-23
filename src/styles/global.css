@@ -1,0 +1,530 @@
+/* Pivot Rule: the whole stylesheet.
+   Tokens first, then page furniture, then long-form prose. */
+
+/* ---------- Tokens ---------- */
+
+:root {
+  /* Follow the reader's system unless they have chosen otherwise.
+     public/theme.js sets data-theme when they do. */
+  color-scheme: light dark;
+
+  --font-serif: 'Source Serif 4 Variable', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Source Sans 3 Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Mono', Consolas, Menlo, monospace;
+
+  /* light-dark() picks a value from the color-scheme in force on the element. */
+  --bg: light-dark(#f8f6f1, #191715);
+  --surface: light-dark(#fffdf9, #221f1c);
+  --text: light-dark(#211f1c, #e9e4da);
+  --muted: light-dark(#625c53, #aca497);
+  --rule: light-dark(#dcd6ca, #3b3630);
+  --accent: light-dark(#8a3b2e, #e39b84);
+
+  /* The project grid gets a wider canvas than reading text. */
+  --wide: 60rem;
+  --measure: 68ch;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+/* ---------- Base ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(1.75rem, 1.3rem + 2vw, 2.375rem);
+  margin: 0 0 1rem;
+}
+
+a {
+  color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+img,
+svg {
+  max-width: 100%;
+  height: auto;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--rule);
+  margin: 3rem 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+}
+.skip:focus {
+  top: 1rem;
+}
+
+/* ---------- Page frame ---------- */
+
+.frame {
+  max-width: calc(var(--wide) + 3rem);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.masthead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  padding: 1.75rem 0 1.5rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--text);
+  font-family: var(--font-serif);
+  font-size: 1.375rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+.brand svg {
+  flex: none;
+}
+
+.nav ul {
+  display: flex;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.nav a {
+  color: var(--text);
+  text-decoration: none;
+  padding: 0.25rem 0;
+}
+.nav a:hover,
+.nav a[aria-current='page'] {
+  color: var(--accent);
+  box-shadow: 0 1px 0 var(--accent);
+}
+
+main {
+  padding: 3rem 0 4rem;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  padding: 1.5rem 0 2.5rem;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+.footer p {
+  margin: 0;
+}
+.footer ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.theme-toggle {
+  padding: 0.2rem 0.6rem;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  cursor: pointer;
+}
+.theme-toggle:hover {
+  color: var(--text);
+  border-color: var(--muted);
+}
+
+/* ---------- Shared pieces ---------- */
+
+/* The small letterspaced label above a section or a title. */
+.label {
+  margin: 0 0 1rem;
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.section {
+  margin-top: 3rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--rule);
+}
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.lede {
+  max-width: var(--measure);
+  margin: 0;
+  color: var(--text);
+  font-size: 1.1875rem;
+}
+
+.narrow {
+  max-width: var(--measure);
+}
+
+.intro h1 {
+  max-width: 24ch;
+}
+.intro .prose {
+  font-family: var(--font-sans);
+  font-size: 1.1875rem;
+}
+
+.provisional {
+  max-width: var(--measure);
+  margin: 0 0 2rem;
+  padding: 0.6rem 0.9rem;
+  border: 1px dashed var(--muted);
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+/* ---------- Project grid ---------- */
+
+.grid {
+  display: grid;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 44rem) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 1.5rem;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+}
+.card img {
+  display: block;
+  width: 100%;
+  margin-bottom: 1.25rem;
+  border-bottom: 1px solid var(--rule);
+}
+.card h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.3125rem;
+}
+.card h3 a {
+  color: var(--text);
+  text-decoration: none;
+}
+.card h3 a:hover {
+  color: var(--accent);
+}
+.card p {
+  margin: 0;
+}
+.card .tech {
+  margin-top: 0.9rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+.card .more {
+  margin-top: auto;
+  padding-top: 1rem;
+  font-size: 0.9375rem;
+}
+
+/* ---------- Project and article headers ---------- */
+
+.facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.35rem 1.5rem;
+  max-width: var(--measure);
+  margin: 2rem 0 0;
+  padding: 1.25rem 0;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.9375rem;
+}
+.facts dt {
+  color: var(--muted);
+}
+.facts dd {
+  margin: 0;
+}
+.facts ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.figure {
+  margin: 2.5rem 0 0;
+}
+.figure img {
+  display: block;
+  border: 1px solid var(--rule);
+}
+
+.dateline {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+/* ---------- Article list ---------- */
+
+.articles {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.articles li {
+  max-width: var(--measure);
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+.articles li:first-child {
+  padding-top: 0;
+}
+.articles h3 {
+  margin: 0.15rem 0 0.35rem;
+  font-size: 1.3125rem;
+}
+.articles h3 a {
+  color: var(--text);
+  text-decoration: none;
+}
+.articles h3 a:hover {
+  color: var(--accent);
+}
+.articles p {
+  margin: 0;
+}
+
+/* ---------- Long-form prose ----------
+   The reference is a well-typeset book: one serif, a comfortable measure,
+   generous leading, and nothing competing with the text. */
+
+.prose {
+  max-width: var(--measure);
+  font-family: var(--font-serif);
+  font-size: 1.1875rem;
+  line-height: 1.65;
+  hanging-punctuation: first;
+}
+.prose > :first-child {
+  margin-top: 0;
+}
+.prose > :last-child {
+  margin-bottom: 0;
+}
+.prose p,
+.prose ul,
+.prose ol,
+.prose blockquote,
+.prose pre,
+.prose table,
+.prose figure {
+  margin: 0 0 1.4rem;
+}
+.prose h2 {
+  margin: 2.75rem 0 0.9rem;
+  font-size: 1.5rem;
+}
+.prose h3 {
+  margin: 2rem 0 0.6rem;
+  font-size: 1.25rem;
+  font-style: italic;
+  font-weight: 400;
+}
+.prose li {
+  margin-bottom: 0.35rem;
+}
+.prose blockquote {
+  padding-left: 1.25rem;
+  border-left: 2px solid var(--rule);
+  color: var(--muted);
+}
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+}
+.prose pre {
+  padding: 1rem 1.15rem;
+  overflow-x: auto;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+.prose pre code {
+  font-size: inherit;
+}
+.prose img {
+  display: block;
+  border: 1px solid var(--rule);
+}
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+}
+.prose th,
+.prose td {
+  padding: 0.5rem 0.75rem 0.5rem 0;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+  vertical-align: top;
+}
+
+/* ---------- Contact form ---------- */
+
+.field {
+  margin-bottom: 1.25rem;
+}
+.field label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+.field input,
+.field textarea {
+  display: block;
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--muted);
+  border-radius: 3px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+.field textarea {
+  min-height: 10rem;
+  resize: vertical;
+}
+
+/* Honeypot: off-screen for people, present for bots. */
+.trap {
+  position: absolute;
+  left: -999rem;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.button {
+  padding: 0.55rem 1.4rem;
+  border: 1px solid var(--accent);
+  border-radius: 3px;
+  background: var(--accent);
+  color: var(--bg);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+.button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.status {
+  margin: 1rem 0 0;
+}
+.status:empty {
+  display: none;
+}
+.status.is-error {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.fine-print {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}

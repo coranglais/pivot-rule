@@ -1,0 +1,71 @@
+---
+import '@fontsource-variable/source-serif-4';
+import '@fontsource-variable/source-serif-4/wght-italic.css';
+import '@fontsource-variable/source-sans-3';
+import '../styles/global.css';
+
+import Masthead from '../components/Masthead.astro';
+import Footer from '../components/Footer.astro';
+import { getArticles } from '../lib/content';
+import { SITE } from '../site.config';
+
+interface Props {
+  /** Page title. Omit on the homepage. */
+  title?: string;
+  description: string;
+  /** Set on articles, for sharing metadata. */
+  published?: Date;
+  updated?: Date;
+}
+
+const { title, description, published, updated } = Astro.props;
+
+const fullTitle = title ? `${title} · ${SITE.name}` : `${SITE.name} · ${SITE.author}`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const hasWriting = (await getArticles()).length > 0;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={SITE.author} />
+    <link rel="canonical" href={canonical} />
+
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:type" content={published ? 'article' : 'website'} />
+    <meta property="og:title" content={title ?? SITE.name} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    {published && <meta property="article:published_time" content={published.toISOString()} />}
+    {updated && <meta property="article:modified_time" content={updated.toISOString()} />}
+    <meta name="twitter:card" content="summary" />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {
+      hasWriting && (
+        <link rel="alternate" type="application/rss+xml" title={SITE.name} href="/rss.xml" />
+      )
+    }
+
+    {
+      /* Applies a saved light or dark choice before the page paints. It is a
+         separate file because the Content-Security-Policy forbids inline script. */
+    }
+    <script is:inline src="/theme.js"></script>
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="frame">
+      <Masthead hasWriting={hasWriting} />
+      <main id="main">
+        <slot />
+      </main>
+      <Footer hasWriting={hasWriting} />
+    </div>
+  </body>
+</html>

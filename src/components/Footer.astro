@@ -1,0 +1,48 @@
+---
+import { SITE } from '../site.config';
+
+interface Props {
+  hasWriting: boolean;
+}
+
+const { hasWriting } = Astro.props;
+// The contact section of About exists only when the form does. See about.astro.
+const hasContact = SITE.formspreeId !== '' || import.meta.env.DEV;
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <p>&copy; {year} {SITE.author}</p>
+  <ul>
+    {
+      SITE.links.map((link) => (
+        <li>
+          <a href={link.href} rel="me noopener">
+            {link.label}
+          </a>
+        </li>
+      ))
+    }
+    {
+      hasContact && (
+        <li>
+          <a href="/about/#contact">Contact</a>
+        </li>
+      )
+    }
+    {
+      hasWriting && (
+        <li>
+          <a href="/rss.xml">RSS</a>
+        </li>
+      )
+    }
+    <li>
+      {
+        /* Shown by public/theme.js. Without JavaScript the site simply follows
+           the system setting, and a control that does nothing stays hidden. */
+      }
+      <button class="theme-toggle" id="theme-toggle" type="button" hidden>Theme: Auto</button>
+    </li>
+  </ul>
+</footer>
