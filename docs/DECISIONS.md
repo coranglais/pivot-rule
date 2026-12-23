@@ -9,7 +9,7 @@ dates shown.
 
 ---
 
-## D-001: A static Astro site with no backend, database or CMS
+## D-001 — A static Astro site with no backend, database or CMS
 
 2026-12-22 · decided by David, from the product brief
 
@@ -19,7 +19,7 @@ website is the delivery mechanism, so the content stays in portable Markdown and
 the implementation stays small. Client-side JavaScript is used only where it
 does something useful.
 
-## D-002: A public repository, with unpublished writing kept elsewhere
+## D-002 — A public repository, with unpublished writing kept elsewhere
 
 2026-12-22 · decided by David, from the product brief
 
@@ -34,7 +34,7 @@ does not depend on a filter being correct.
 This replaces an earlier recommendation, in a private planning document, to
 keep the website repository private at first with drafts stored inside it.
 
-## D-003: The planning handoff stays private; the brief is published in a public edition
+## D-003 — The planning handoff stays private; the brief is published in a public edition
 
 2026-12-22 · decided by David
 
@@ -48,7 +48,7 @@ and three passages were edited to remove references to private circumstances:
 the note about the handoff, one sentence in section 1 and one in section 2. No
 requirement changed.
 
-## D-004: Five initial projects, including Pivot Rule itself
+## D-004 — Five initial projects, including Pivot Rule itself
 
 2026-12-22 · decided by David, from the product brief
 
@@ -57,7 +57,7 @@ Development House Rules and Pivot Rule. Pivot Rule is included as evidence of
 engineering practice. Project content comes from repository dossiers, and
 nothing about a project is invented.
 
-## D-005: Visual direction
+## D-005 — Visual direction
 
 2026-12-22 · decided by David, from the product brief
 
@@ -72,7 +72,7 @@ one vertex of a feasible region to an adjacent one.
 Typeface pairings, the accent color and the mark's geometry are chosen from
 alternatives reviewed against a rendered prototype, not decided in advance.
 
-## D-006: Hosting on Railway Websites, published only from `deploy`
+## D-006 — Hosting on Railway Websites, published only from `deploy`
 
 2026-12-22 · decided by David
 
@@ -99,7 +99,7 @@ and no workaround is to be engineered for it.
 Pull request environments stay disabled, because preview addresses are not
 documented as access-controlled.
 
-## D-007: `pivotrule.com` is the canonical address
+## D-007 — `pivotrule.com` is the canonical address
 
 2026-12-22 · decided by David
 
@@ -114,7 +114,7 @@ forwarding (public DNS lookup, 2026-12-22). They must survive the change. The
 record for the bare domain is therefore an ALIAS, because a CNAME there would
 hide the MX records.
 
-## D-008: Undated article addresses, with dates kept in frontmatter
+## D-008 — Undated article addresses, with dates kept in frontmatter
 
 2026-12-22 · decided by David
 
@@ -128,7 +128,7 @@ derived from Git history, which records when a file changed, not when the
 author considers the article published or revised, and which a rebase or a
 formatting change would disturb.
 
-## D-009: Contact through Formspree, reusing the personal site's form if it suits
+## D-009 — Contact through Formspree, reusing the personal site's form if it suits
 
 2026-12-22 · decided by David
 
@@ -145,7 +145,7 @@ available and falls back to an ordinary form post. It is to be reviewed and
 reused if that is straightforward and accessible, in preference to a plainer
 form that does less.
 
-## D-010: A local draft desk, built last and only if it stays small
+## D-010 — A local draft desk, built last and only if it stays small
 
 2026-12-22 · decided by David
 
@@ -163,14 +163,14 @@ Two constraints are fixed:
   repository. It is built and tested against fixture files made for the
   purpose. `CLAUDE.md` says so.
 
-## D-011: Light and dark appearance at launch
+## D-011 — Light and dark appearance at launch
 
 2026-12-22 · decided by David
 
 The site follows the reader's system preference by default and offers a simple
 manual override. Both palettes are reviewed against the prototype.
 
-## D-012: Licensing boundary
+## D-012 — Licensing boundary
 
 2026-12-22 · decided by David
 
@@ -188,7 +188,7 @@ that GitHub may not recognize the file as plain MIT and may label the license
 Site prose is kept in `src/content/` and not in templates, so the boundary
 follows directory paths.
 
-## D-013: House Rules vendored at v2.1
+## D-013 — House Rules vendored at v2.1
 
 2026-12-22 · decided by David
 
@@ -198,7 +198,7 @@ root `CLAUDE.md` imports the fragment. `RULES.md` carries a one-line header
 recording the source, tag and date, as the rules' own adoption steps ask. The
 other two files already name their source tag.
 
-## D-014: Enforcement proportionate to a small static site
+## D-014 — Enforcement proportionate to a small static site
 
 2026-12-22 · decided by David
 
@@ -222,3 +222,17 @@ for one logical change each with a body that explains why.
 No linter, formatter gate, hook framework or separate secret scanner is added.
 The analyzer, the build and one small check of the built output are enough for
 a site of this size.
+
+## D-015 — Editorial clarifications: em dashes and how David is described
+
+2026-12-22 · decided by David
+
+The brief's rule against em dashes covers professional-facing website prose:
+the homepage, About, project pages and similar copy. It does not cover
+engineering documentation, commit messages or David's own articles, where his
+authorial choices stand. An earlier version of `CLAUDE.md` applied it to
+documentation and commit messages as well, which went further than the brief.
+
+Site copy does not call David a mathematician. It describes his software
+development experience and his background in mathematical optimization and
+Operations Research. Final homepage and About copy is reviewed separately.

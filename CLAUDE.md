@@ -33,8 +33,12 @@ Unpublished drafts and editorial notes live in a separate private repository,
 ## Content
 
 - Do not write article prose. David writes his own articles.
-- No em dashes in professional-facing copy, including this repository's own
-  documentation and commit messages. The vendored files in `docs/house-rules/`
-  are copied verbatim and are not edited here.
+- No em dashes in professional-facing website prose. The restriction does not
+  apply to engineering documentation, commit messages or David's own articles.
+- Do not describe David as a mathematician. Describe his software development
+  experience and his background in mathematical optimization and Operations
+  Research.
+- The vendored files in `docs/house-rules/` are copied verbatim and are not
+  edited here.
 - Never invent project facts, metrics, status or rationale. Project content
   comes from the repository dossiers David supplies.
