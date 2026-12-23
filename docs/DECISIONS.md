@@ -379,3 +379,23 @@ reviewed the candidates.
   article needs them. This confirms the plain code blocks of D-018.
 - Astro is not downgraded to clear `npm audit`. The advisories are in
   build-time dependencies and are listed in the readme with their identifiers.
+
+## D-025 — Diagonal is the direction for the mark; the homepage structure stays
+
+2026-12-23 · decided by David
+
+Of the second-round candidates (D-023), Diagonal is the preferred direction.
+Base and Steep are dropped. The concept is right but the arrow was too heavy,
+so one more pass adjusts weights only: a lighter shaft and head, a smaller
+origin dot, an outline that stays lighter than the arrow, and a slightly
+shorter arrow, so that it reads as motion along the edge and does not
+overpower the mark. The pass is judged at masthead and favicon size first.
+
+The review page shows a refined weight, a lighter one, and the previous round
+for comparison. "Refined" is in the masthead as the working choice. The mark is
+still not final.
+
+The homepage keeps its current structure, with no further broad redesign for
+now. David judges that the remaining flatness comes from provisional card text
+and the absence of project-specific artifacts, so the homepage is revisited
+only once real project content starts replacing the placeholders.

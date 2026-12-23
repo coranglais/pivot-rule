@@ -167,6 +167,12 @@ enter this one. The site builds from this repository alone. See D-002 and D-010.
   is static. The practical exposure is nil unless untrusted SVG or CSS is
   committed. `npm audit fix --force` would downgrade Astro to 5.15.9, which is
   not worth it. Recheck after Astro updates `svgo`.
+- **Addresses need their trailing slash on the development server.**
+  `trailingSlash: 'always'` in `astro.config.mjs` makes `/review` and `/about`
+  answer 404, with a page suggesting `/review/` and `/about/` (checked
+  2026-12-23). Every link the site generates has the slash. What Railway does
+  with a slashless address in production is not documented and is to be tested
+  at the first deployment.
 - **Astro refuses a second development server** for the same project
   ("Another astro dev server is already running"). `astro dev --ignore-lock`
   with another `--port` starts one alongside.
