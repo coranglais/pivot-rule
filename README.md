@@ -54,8 +54,8 @@ local check until this is run. CI runs the same check regardless.
 | `npm run preview` | Serves the last build from `dist/` |
 
 On the development server only, http://localhost:4321/review/ shows the
-candidate marks, typeface pairings and accent colors side by side in light and
-dark. That page is never built.
+candidate marks enlarged, at masthead size and as favicons, in light and dark.
+That page is never built.
 
 The contact form appears on About only on the development server until
 `formspreeId` is set in `src/site.config.ts`.
@@ -151,9 +151,25 @@ enter this one. The site builds from this repository alone. See D-002 and D-010.
 - **Astro sends anonymous usage data** unless told not to. Set
   `ASTRO_TELEMETRY_DISABLED=1`, or run `npx astro telemetry disable` once per
   machine. CI sets the variable.
-- **`npm audit` reports five advisories** (2026-12-22), all in `svgo` and its
-  dependencies, which Astro uses at build time on this repository's own files.
-  Nothing from them is served. The offered fix downgrades Astro to version 5.
+- **`npm audit` reports five vulnerable packages** (checked 2026-12-23), all on
+  one path: `astro` 7.5.3 depends on `svgo` 4.1.0, which depends on
+  `css-select` 6.0.0, `css-what` 7.0.0 and `domutils` 3.2.2. The advisories:
+  - `css-what`: GHSA-4x64-245j-54h4, GHSA-2xp8-p559-r942, GHSA-9j36-46c5-8qff
+    (moderate).
+  - `domutils`: GHSA-42h4-gpjh-8xhf and GHSA-67qx-9g9r-35qr (high);
+    GHSA-qx47-vpjg-465w, GHSA-f3vc-4w2g-4762, GHSA-5pwf-qwq7-cwxj and
+    GHSA-pvqx-4ghw-x6gp (moderate).
+
+  All describe excessive CPU use or stack overflow when parsing hostile,
+  deeply nested documents or selectors, and one describes CSS injection through
+  a crafted selector. These packages run only at build time and only on this
+  repository's own files; none of their code is in the published site, which
+  is static. The practical exposure is nil unless untrusted SVG or CSS is
+  committed. `npm audit fix --force` would downgrade Astro to 5.15.9, which is
+  not worth it. Recheck after Astro updates `svgo`.
+- **Astro refuses a second development server** for the same project
+  ("Another astro dev server is already running"). `astro dev --ignore-lock`
+  with another `--port` starts one alongside.
 - **Screenshots in a chosen color scheme.** Headless Edge follows the system
   setting. Its `--blink-settings=preferredColorScheme` flag hung on this
   machine (2026-12-22). Loading the page in an `<iframe>` whose style sets
@@ -183,4 +199,5 @@ extend to the second, third and fourth rows.
 | Formspree's free plan: 50 submissions a month, unlimited forms, honeypot, restriction to one domain | 2026-12-22, formspree.io/plans and help.formspree.io |
 | `pivotrule.com` uses Namecheap nameservers and has five MX records for email forwarding | 2026-12-22, public DNS lookup |
 | The current Astro release is 7.5.3 and needs Node 22.23.4 or later | 2026-12-22, npm registry |
+| Keyboard walk-through: tab order on six pages, skip link, theme control with Enter and Space, theme persistence, form labels, honeypot unreachable, visible focus outline on every stop | 2026-12-23, real key events sent to headless Edge over the DevTools protocol, 0 problems |
 | Current major versions of the CI actions: `actions/checkout` v7, `actions/setup-node` v7 | 2026-12-22, GitHub releases |

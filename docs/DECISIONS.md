@@ -318,3 +318,64 @@ the review page.
 The default social sharing image is deferred until the mark is chosen, because
 it would be drawn from the mark. Pages carry titles, descriptions and the other
 sharing metadata without an image until then.
+
+## D-021 — Typefaces, accent and palette are settled
+
+2026-12-23 · decided by David
+
+After reviewing the prototype, David approved Source Serif 4 with Source Sans
+3, the oxblood accent, and the warm light and dark palettes as built. The
+masthead layout, project grid, writing index and general article typography
+are retained. This closes the typeface and color questions that D-005 and
+D-020 left to prototype review; no further exploration is needed.
+
+The alternatives are removed from the review page and from the dependencies:
+Literata, Public Sans and the slate blue accent.
+
+## D-022 — A modest homepage introduction, with approved copy
+
+2026-12-23 · decided by David
+
+The first homepage opened with a large occupational headline. It is replaced
+by David's name as a moderately sized serif heading, about 28 to 30 pixels on
+desktop, followed by two short paragraphs at body size. Neither the name nor
+the description is to dominate the page; the reference for proportion is the
+homepage named in D-005. The name carries no "Ph.D.".
+
+The copy is David's, approved as written, and lives in
+`src/content/pages/home.md`. The homepage introduction is therefore no longer
+provisional. The project text still is, so the publishing build still refuses
+the homepage (D-016).
+
+## D-023 — The first mark candidates are rejected; a second round is under review
+
+2026-12-23 · decided by David
+
+None of the three marks from the first review (outlined pentagon, constraint
+lines, solid region) was approved. In all three the arrow was too small beside
+the region.
+
+The second round follows a tighter brief: an asymmetric, irregular convex
+polygon with one relatively long edge; an arrow that starts at or near a vertex
+and runs along that edge, not necessarily to the next vertex; the directed
+movement dominant and the region as context; two-dimensional, monochrome and
+simple. The Steepest Edge logo is conceptual inspiration only, not a design to
+reproduce.
+
+Three candidates (Diagonal, Base, Steep) are on the review page at enlarged,
+masthead and favicon sizes in light and dark. "Diagonal" is in the masthead as
+a working choice so that pages render. The mark is not final until David has
+reviewed the candidates.
+
+## D-024 — Smaller refinements from the first design review
+
+2026-12-23 · decided by David
+
+- Article titles use the full prose measure, and the rule under an article or
+  project header aligns with the prose column. The measure is now a fixed
+  length, so text set in different fonts shares one column edge.
+- The footer links to GitHub and LinkedIn.
+- Syntax highlighting and mathematical typesetting are deferred until an actual
+  article needs them. This confirms the plain code blocks of D-018.
+- Astro is not downgraded to clear `npm audit`. The advisories are in
+  build-time dependencies and are listed in the readme with their identifiers.
