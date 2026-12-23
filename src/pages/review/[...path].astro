@@ -27,9 +27,10 @@ const tabs = { light: '#f1f3f4', dark: '#2b2b2b' };
 <Base title="Design review" description="Mark candidates for review. Development only.">
   <h1>Mark candidates</h1>
   <p class="lede">
-    Three irregular convex regions, each with one long edge and an arrow along it. Every candidate
-    is shown enlarged, at masthead size, and as a favicon at 32 and 16 pixels. The mark in use is
-    set in <code>src/site.config.ts</code>. None is final.
+    Weights of the Diagonal mark: one region with a long rising edge and an arrow along part of
+    it. Each is shown at masthead size and as a favicon at 32 and 16 pixels, which are the sizes
+    that matter, and enlarged for reference. The mark in use is set in{' '}
+    <code>src/site.config.ts</code>. None is final.
   </p>
 
   {
@@ -43,9 +44,6 @@ const tabs = { light: '#f1f3f4', dark: '#2b2b2b' };
         <div class="pair">
           {schemes.map((scheme) => (
             <div class="swatch" style={`color-scheme: ${scheme}`}>
-              <div class="large">
-                <PivotMark variant={variant} size={176} />
-              </div>
               <div class="row">
                 <span class="caption">Masthead</span>
                 <span class="brand">
@@ -61,6 +59,9 @@ const tabs = { light: '#f1f3f4', dark: '#2b2b2b' };
                 <span class="tab" style={`background: ${tabs[scheme]}`}>
                   <Fragment set:html={markSvg(variant, { size: 16, color: SITE.faviconColor })} />
                 </span>
+              </div>
+              <div class="large">
+                <PivotMark variant={variant} size={120} />
               </div>
             </div>
           ))}
@@ -92,7 +93,7 @@ const tabs = { light: '#f1f3f4', dark: '#2b2b2b' };
     border: 1px solid var(--rule);
   }
   .large {
-    margin-bottom: 1.5rem;
+    margin-top: 1.25rem;
   }
   .row {
     display: flex;

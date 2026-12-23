@@ -6,7 +6,7 @@ export const SITE = {
 
   // Which of the candidate marks the masthead and favicon use. The candidates
   // are compared on the /review/ page of the development server. None is final.
-  mark: 'diagonal' as MarkVariant,
+  mark: 'refined' as MarkVariant,
 
   // A browser tab cannot inherit the page's text color, so the favicon uses
   // one fixed mid-tone that reads on light and dark tab bars.
