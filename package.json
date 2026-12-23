@@ -1,0 +1,30 @@
+{
+  "name": "pivot-rule",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Source for pivotrule.com",
+  "license": "SEE LICENSE IN LICENSE",
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "check": "astro check --minimumFailingSeverity hint",
+    "build": "npm run check && astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/source-sans-3": "^5.3.2",
+    "@fontsource-variable/source-serif-4": "^5.3.2",
+    "astro": "^7.5.3"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@fontsource-variable/literata": "^5.3.1",
+    "@fontsource-variable/public-sans": "^5.3.1",
+    "typescript": "^6.0.3"
+  }
+}
