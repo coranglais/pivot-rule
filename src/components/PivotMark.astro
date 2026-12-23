@@ -1,0 +1,15 @@
+---
+import { markSvg, type MarkVariant } from '../lib/mark';
+import { SITE } from '../site.config';
+
+interface Props {
+  variant?: MarkVariant;
+  size?: number;
+  /** Accessible name. Leave out when the mark sits beside the wordmark. */
+  title?: string;
+}
+
+const { variant = SITE.mark, size = 32, title } = Astro.props;
+---
+
+<Fragment set:html={markSvg(variant, { size, title })} />
