@@ -1,6 +1,6 @@
 ---
-// Design review sheet: the candidate marks, typeface pairings and accent colors
-// side by side, each in light and dark.
+// Design review sheet: the candidate marks, each shown enlarged, at masthead
+// size beside the wordmark, and at favicon sizes, in light and dark.
 //
 // It exists only on the development server. A production build gets no paths
 // from getStaticPaths, so no /review/ page is written, and the build's output
@@ -8,155 +8,77 @@
 //
 // Inline styles are used freely here. They are fine on the development server
 // and this page never reaches the Content-Security-Policy in public/_headers.
-//
-// The alternative typefaces are linked straight from node_modules, which the
-// development server can serve. Importing them here instead would make the
-// build copy their font files into dist/ even though no built page uses them.
-
 import Base from '../../layouts/Base.astro';
 import PivotMark from '../../components/PivotMark.astro';
-import { MARKS, type MarkVariant } from '../../lib/mark';
+import { MARKS, markSvg, type MarkVariant } from '../../lib/mark';
 import { SITE } from '../../site.config';
 
 export function getStaticPaths() {
   return import.meta.env.DEV ? [{ params: { path: undefined } }] : [];
 }
 
-const alternativeFonts = ['literata/index.css', 'literata/wght-italic.css', 'public-sans/index.css'];
-
 const variants = Object.keys(MARKS) as MarkVariant[];
-const sizes = [16, 24, 32, 64, 128];
-
-const pairings = [
-  {
-    label: '1. Source Serif 4 with Source Sans 3 (current)',
-    serif: "'Source Serif 4 Variable', Georgia, serif",
-    sans: "'Source Sans 3 Variable', system-ui, sans-serif",
-  },
-  {
-    label: '2. Literata with Public Sans',
-    serif: "'Literata Variable', Georgia, serif",
-    sans: "'Public Sans Variable', system-ui, sans-serif",
-  },
-];
-
-const accents = [
-  { label: 'Oxblood (current)', value: 'light-dark(#8a3b2e, #e39b84)' },
-  { label: 'Slate blue', value: 'light-dark(#2f5d7c, #92bfdc)' },
-];
-
 const schemes = ['light', 'dark'] as const;
+
+// Typical browser tab backgrounds, to judge the favicon against.
+const tabs = { light: '#f1f3f4', dark: '#2b2b2b' };
 ---
 
-<Base title="Design review" description="Design alternatives for review. Development only.">
-  <Fragment slot="head">
-    {
-      alternativeFonts.map((href) => (
-        <link rel="stylesheet" href={`/node_modules/@fontsource-variable/${href}`} />
-      ))
-    }
-  </Fragment>
-
-  <h1>Design review</h1>
+<Base title="Design review" description="Mark candidates for review. Development only.">
+  <h1>Mark candidates</h1>
   <p class="lede">
-    Candidates for the mark, the typefaces and the accent color. This page exists only on the
-    development server. The choice in force is set in <code>src/site.config.ts</code> (mark) and
-    <code>src/styles/global.css</code> (typefaces and colors).
+    Three irregular convex regions, each with one long edge and an arrow along it. Every candidate
+    is shown enlarged, at masthead size, and as a favicon at 32 and 16 pixels. The mark in use is
+    set in <code>src/site.config.ts</code>. None is final.
   </p>
 
-  <section class="section">
-    <h2 class="label">Mark</h2>
-    {
-      variants.map((variant) => (
-        <div class="sheet">
-          <h3>
-            {MARKS[variant].label}
-            {variant === SITE.mark && ' (current)'}
-          </h3>
-          <p>{MARKS[variant].description}</p>
+  {
+    variants.map((variant) => (
+      <section class="section">
+        <h2 class="label">
+          {MARKS[variant].label}
+          {variant === SITE.mark && ' (in the masthead now)'}
+        </h2>
+        <p class="note">{MARKS[variant].description}</p>
+        <div class="pair">
           {schemes.map((scheme) => (
             <div class="swatch" style={`color-scheme: ${scheme}`}>
-              <div class="row">
-                {sizes.map((size) => (
-                  <PivotMark variant={variant} size={size} />
-                ))}
+              <div class="large">
+                <PivotMark variant={variant} size={176} />
               </div>
               <div class="row">
+                <span class="caption">Masthead</span>
                 <span class="brand">
                   <PivotMark variant={variant} />
                   <span>{SITE.name}</span>
                 </span>
-                <span class="brand" style="color: var(--accent)">
-                  <PivotMark variant={variant} />
-                  <span>{SITE.name}</span>
+              </div>
+              <div class="row">
+                <span class="caption">Favicon</span>
+                <span class="tab" style={`background: ${tabs[scheme]}`}>
+                  <Fragment set:html={markSvg(variant, { size: 32, color: SITE.faviconColor })} />
+                </span>
+                <span class="tab" style={`background: ${tabs[scheme]}`}>
+                  <Fragment set:html={markSvg(variant, { size: 16, color: SITE.faviconColor })} />
                 </span>
               </div>
             </div>
           ))}
         </div>
-      ))
-    }
-  </section>
-
-  <section class="section">
-    <h2 class="label">Typefaces and accent</h2>
-    {
-      pairings.map((pairing) => (
-        <div class="sheet">
-          <h3>{pairing.label}</h3>
-          {accents.map((accent) => (
-            <div class="pair">
-              {schemes.map((scheme) => (
-                <div
-                  class="swatch specimen"
-                  style={`color-scheme: ${scheme}; --font-serif: ${pairing.serif}; --font-sans: ${pairing.sans}; --accent: ${accent.value}`}
-                >
-                  <p class="label">
-                    {accent.label}, {scheme}
-                  </p>
-                  <p class="specimen-title">Finding the next vertex</p>
-                  <div class="prose">
-                    <p>
-                      Long-form text is set in the serif. A paragraph can carry <em>emphasis</em>,
-                      a <a href="/review/">link in the accent color</a> and figures such as 1,234.56
-                      without any of them shouting.
-                    </p>
-                  </div>
-                  <div class="card">
-                    <h3>
-                      <a href="/review/">A project name</a>
-                    </h3>
-                    <p>
-                      Cards, navigation and labels are set in the sans. This is the length of a
-                      typical project summary.
-                    </p>
-                    <p class="tech">Technology · Another · A third</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          ))}
-        </div>
-      ))
-    }
-  </section>
+      </section>
+    ))
+  }
 </Base>
 
 <style is:inline>
-  .sheet {
-    margin-bottom: 3rem;
-  }
-  .sheet > h3 {
-    margin: 0 0 0.25rem;
-  }
-  .sheet > p {
-    margin: 0 0 1rem;
+  .note {
+    max-width: var(--measure);
+    margin: 0 0 1.25rem;
     color: var(--muted);
   }
   .pair {
     display: grid;
     gap: 1rem;
-    margin-bottom: 1rem;
   }
   @media (min-width: 44rem) {
     .pair {
@@ -164,34 +86,28 @@ const schemes = ['light', 'dark'] as const;
     }
   }
   .swatch {
-    margin-bottom: 1rem;
-    padding: 1.5rem;
+    padding: 1.75rem;
     background: var(--bg);
     color: var(--text);
     border: 1px solid var(--rule);
   }
+  .large {
+    margin-bottom: 1.5rem;
+  }
   .row {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
-    gap: 2rem;
+    gap: 1.25rem;
+    min-height: 3rem;
   }
-  .row + .row {
-    margin-top: 1.5rem;
+  .caption {
+    width: 5.5rem;
+    color: var(--muted);
+    font-size: 0.875rem;
   }
-  .specimen {
-    margin-bottom: 0;
-    font-family: var(--font-sans);
-  }
-  .specimen-title {
-    margin: 0 0 0.75rem;
-    font-family: var(--font-serif);
-    font-size: 2rem;
-    font-weight: 500;
-    line-height: 1.2;
-  }
-  .specimen .card {
-    height: auto;
-    margin-top: 1.5rem;
+  .tab {
+    display: inline-flex;
+    padding: 0.5rem;
+    border-radius: 4px;
   }
 </style>

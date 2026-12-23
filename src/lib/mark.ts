@@ -1,125 +1,128 @@
-// The Pivot Rule mark: a feasible region with one directed pivot, from a vertex
-// to an adjacent vertex. Each candidate is a list of vertices plus the edge the
-// arrow follows, so the geometry can be adjusted by changing numbers.
+// The Pivot Rule mark: a feasible region with one directed pivot along an edge.
 //
-// Drawn on a 32 by 32 grid. The masthead and the favicon are produced from the
-// same description.
+// The arrow is the dominant element and the region supplies context. Each
+// candidate is an irregular convex polygon with one long edge. The arrow starts
+// at a vertex of that edge and runs part or all of the way along it.
+//
+// A candidate is a list of vertices and a few numbers, so the geometry can be
+// adjusted without redrawing. Everything is on a 32 by 32 grid, and the masthead
+// and the favicon are produced from the same description.
 
 type Point = [number, number];
 
 interface MarkDefinition {
   label: string;
   description: string;
+  /** Vertices of the region, in order. */
   region: Point[];
-  /** Index of the vertex the pivot leaves, and of the adjacent one it reaches. */
+  /** Index of the vertex the pivot leaves, and of the adjacent one it heads for. */
   from: number;
   to: number;
-  style: 'outline' | 'constraints' | 'solid';
+  /** How far along the edge the arrow reaches: 1 is the whole edge. */
+  reach: number;
+  /** Tint the inside of the region. */
+  tint?: boolean;
+  /** Mark the other vertices with small dots. */
+  vertices?: boolean;
 }
 
 export const MARKS = {
-  a: {
-    label: 'A. Outlined region',
-    description: 'A pentagon drawn in a thin line, with the pivot along one edge.',
+  diagonal: {
+    label: 'Diagonal',
+    description:
+      'A four-sided region with a long rising edge. The arrow climbs about three quarters of it.',
     region: [
-      [5, 26],
-      [4, 13],
-      [14, 4],
-      [27, 10],
-      [25, 26],
-    ],
-    from: 1,
-    to: 2,
-    style: 'outline',
-  },
-  b: {
-    label: 'B. Constraint lines',
-    description: 'The region as the space between four crossing constraint lines.',
-    region: [
-      [8, 24],
-      [10, 9],
-      [23, 7],
-      [25, 22],
+      [4, 27],
+      [26, 5],
+      [29, 16],
+      [21, 28],
     ],
     from: 0,
     to: 1,
-    style: 'constraints',
+    reach: 0.74,
   },
-  c: {
-    label: 'C. Solid region',
-    description: 'A tinted region with no outline, and a heavier pivot.',
+  base: {
+    label: 'Base',
+    description:
+      'A five-sided region resting on its long edge, lightly tinted. The arrow runs along the base.',
     region: [
-      [4, 24],
-      [9, 7],
-      [24, 5],
-      [28, 19],
-      [17, 28],
+      [3, 25],
+      [29, 21],
+      [25, 9],
+      [13, 4],
+      [5, 12],
     ],
-    from: 1,
-    to: 2,
-    style: 'solid',
+    from: 0,
+    to: 1,
+    reach: 0.68,
+    tint: true,
+  },
+  steep: {
+    label: 'Steep',
+    description:
+      'A tall four-sided region with small dots at its vertices. The arrow climbs the steep long edge.',
+    region: [
+      [8, 29],
+      [15, 3],
+      [27, 11],
+      [25, 24],
+    ],
+    from: 0,
+    to: 1,
+    reach: 0.8,
+    vertices: true,
   },
 } satisfies Record<string, MarkDefinition>;
 
 export type MarkVariant = keyof typeof MARKS;
 
+const REGION_STROKE = 1;
+const ARROW_STROKE = 3.25;
+const HEAD_LENGTH = 8;
+const HEAD_HALF_WIDTH = 4.25;
+const ORIGIN_RADIUS = 2.4;
+const VERTEX_RADIUS = 1.3;
+
 const round = (n: number) => Math.round(n * 100) / 100;
 const pt = ([x, y]: Point) => `${round(x)},${round(y)}`;
-
-/** Extend the segment a-b by `by` units beyond both ends. */
-function extend(a: Point, b: Point, by: number): [Point, Point] {
-  const length = Math.hypot(b[0] - a[0], b[1] - a[1]);
-  const ux = (b[0] - a[0]) / length;
-  const uy = (b[1] - a[1]) / length;
-  return [
-    [a[0] - ux * by, a[1] - uy * by],
-    [b[0] + ux * by, b[1] + uy * by],
-  ];
-}
 
 /** The inner markup of a mark, without the enclosing <svg>. */
 function markBody(variant: MarkVariant): string {
   const mark: MarkDefinition = MARKS[variant];
-  const { region, style } = mark;
+  const { region } = mark;
   const start = region[mark.from]!;
-  const end = region[mark.to]!;
+  const corner = region[mark.to]!;
 
-  const heavy = style === 'solid' ? 3.25 : 3;
-  const headLength = 7.5;
-  const headHalfWidth = 4;
+  const edge = Math.hypot(corner[0] - start[0], corner[1] - start[1]);
+  const ux = (corner[0] - start[0]) / edge;
+  const uy = (corner[1] - start[1]) / edge;
 
-  const length = Math.hypot(end[0] - start[0], end[1] - start[1]);
-  const ux = (end[0] - start[0]) / length;
-  const uy = (end[1] - start[1]) / length;
+  const tip: Point = [start[0] + ux * edge * mark.reach, start[1] + uy * edge * mark.reach];
   // The shaft stops where the arrowhead begins, so the tip stays sharp.
-  const base: Point = [end[0] - ux * headLength, end[1] - uy * headLength];
+  const base: Point = [tip[0] - ux * HEAD_LENGTH, tip[1] - uy * HEAD_LENGTH];
   const head: Point[] = [
-    end,
-    [base[0] - uy * headHalfWidth, base[1] + ux * headHalfWidth],
-    [base[0] + uy * headHalfWidth, base[1] - ux * headHalfWidth],
+    tip,
+    [base[0] - uy * HEAD_HALF_WIDTH, base[1] + ux * HEAD_HALF_WIDTH],
+    [base[0] + uy * HEAD_HALF_WIDTH, base[1] - ux * HEAD_HALF_WIDTH],
   ];
 
-  const parts: string[] = [];
+  const parts: string[] = [
+    `<polygon points="${region.map(pt).join(' ')}" fill="${mark.tint ? 'currentColor' : 'none'}" fill-opacity="0.1" stroke="currentColor" stroke-width="${REGION_STROKE}" stroke-linejoin="round"/>`,
+  ];
 
-  if (style === 'outline') {
-    parts.push(
-      `<polygon points="${region.map(pt).join(' ')}" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>`,
-    );
-  } else if (style === 'solid') {
-    parts.push(`<polygon points="${region.map(pt).join(' ')}" fill="currentColor" opacity="0.18"/>`);
-  } else {
+  if (mark.vertices) {
     region.forEach((vertex, i) => {
-      const [a, b] = extend(vertex, region[(i + 1) % region.length]!, 4);
+      if (i === mark.from) return;
       parts.push(
-        `<line x1="${round(a[0])}" y1="${round(a[1])}" x2="${round(b[0])}" y2="${round(b[1])}" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>`,
+        `<circle cx="${round(vertex[0])}" cy="${round(vertex[1])}" r="${VERTEX_RADIUS}" fill="currentColor"/>`,
       );
     });
   }
 
   parts.push(
-    `<line x1="${round(start[0])}" y1="${round(start[1])}" x2="${round(base[0])}" y2="${round(base[1])}" stroke="currentColor" stroke-width="${heavy}" stroke-linecap="round"/>`,
+    `<line x1="${round(start[0])}" y1="${round(start[1])}" x2="${round(base[0])}" y2="${round(base[1])}" stroke="currentColor" stroke-width="${ARROW_STROKE}" stroke-linecap="round"/>`,
     `<polygon points="${head.map(pt).join(' ')}" fill="currentColor"/>`,
-    `<circle cx="${round(start[0])}" cy="${round(start[1])}" r="${style === 'solid' ? 2.6 : 2.3}" fill="currentColor"/>`,
+    `<circle cx="${round(start[0])}" cy="${round(start[1])}" r="${ORIGIN_RADIUS}" fill="currentColor"/>`,
   );
 
   return parts.join('');
