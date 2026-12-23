@@ -1,0 +1,94 @@
+---
+// The artwork for the default social sharing image, public/og.png.
+//
+// This page is the source of that file: open it on the development server and
+// capture it at exactly 1200 by 630 pixels (README.md, "Social sharing image").
+// Drawing it here means the image uses the same mark geometry, typefaces and
+// colors as the site.
+//
+// Like every development-only page it produces nothing in a build, and the
+// build's output check fails if it ever appears there.
+import '@fontsource-variable/source-serif-4';
+import '@fontsource-variable/source-sans-3';
+import '../../styles/global.css';
+
+import PivotMark from '../../components/PivotMark.astro';
+import { SITE } from '../../site.config';
+
+export function getStaticPaths() {
+  return import.meta.env.DEV ? [{ params: { path: undefined } }] : [];
+}
+---
+
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <title>Social sharing image · {SITE.name}</title>
+    <style is:inline>
+      html,
+      body {
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+      }
+      /* Class names carry an og- prefix so nothing in global.css applies to them.
+         The development toolbar must not be in the picture. */
+      astro-dev-toolbar {
+        display: none !important;
+      }
+      .og {
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        width: 1200px;
+        height: 630px;
+        padding: 84px 96px 76px;
+        background: var(--bg);
+        color: var(--text);
+      }
+      .og-lockup {
+        display: flex;
+        align-items: center;
+        gap: 36px;
+      }
+      .og-lockup svg {
+        flex: none;
+        color: var(--accent);
+      }
+      .og-name {
+        font-family: var(--font-serif);
+        font-size: 124px;
+        font-weight: 500;
+        line-height: 1;
+        letter-spacing: -0.01em;
+      }
+      .og-foot {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        padding-top: 34px;
+        border-top: 2px solid var(--rule);
+        font-family: var(--font-sans);
+        font-size: 34px;
+      }
+      .og-foot .address {
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="og">
+      <div class="og-lockup">
+        <PivotMark size={168} />
+        <div class="og-name">{SITE.name}</div>
+      </div>
+      <div class="og-foot">
+        <span>{SITE.author}</span>
+        <span class="address">{Astro.site?.host}</span>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,16 +1,15 @@
-import type { MarkVariant } from './lib/mark';
-
 export const SITE = {
   name: 'Pivot Rule',
   author: 'David de la Nuez',
 
-  // Which of the candidate marks the masthead and favicon use. The candidates
-  // are compared on the /review/ page of the development server. None is final.
-  mark: 'refined' as MarkVariant,
-
   // A browser tab cannot inherit the page's text color, so the favicon uses
   // one fixed mid-tone that reads on light and dark tab bars.
   faviconColor: '#a8503f',
+
+  // The default image for link previews, in public/. It is a committed file
+  // made from the page at /og-card/ on the development server. See README.md,
+  // "Social sharing image".
+  socialImage: { path: '/og.png', width: 1200, height: 630, alt: 'Pivot Rule, by David de la Nuez' },
 
   // The form ID from the Formspree dashboard: the last part of the endpoint
   // https://formspree.io/f/<id>. It is a public identifier, not a secret.

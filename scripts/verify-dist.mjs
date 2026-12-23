@@ -3,7 +3,7 @@
 //
 // It checks what the analyzer cannot see:
 //   1. No provisional text is published, unless --allow-provisional is given.
-//   2. No development-only page (/review/, /desk/) was written.
+//   2. No development-only page (/og-card/, /review/, /desk/) was written.
 //   3. Writing pages and the feed exist exactly when an article is published.
 //   4. Every sitemap entry and every internal link points at a file that exists.
 //   5. No page carries inline script or style, which the Content-Security-Policy
@@ -56,7 +56,7 @@ if (provisional.length > 0) {
 
 // 2. Development-only pages.
 for (const file of files) {
-  if (/^(review|desk)(\/|$)/.test(web(file))) {
+  if (/^(og-card|review|desk)(\/|$)/.test(web(file))) {
     failures.push(`Development-only page in the build: ${web(file)}`);
   }
 }
@@ -102,6 +102,13 @@ for (const file of pages) {
   for (const [, , path] of html.matchAll(/\s(href|src)="(\/[^"]*)"/g)) {
     if (!resolves(path)) failures.push(`${web(file)} links to ${path}, which was not built.`);
   }
+}
+
+// 4b. The social sharing image named in every page exists.
+for (const file of pages) {
+  const [, image] = readFileSync(file, 'utf8').match(/property="og:image" content="([^"]+)"/) ?? [];
+  if (!image) failures.push(`${web(file)} names no social sharing image.`);
+  else if (!resolves(new URL(image).pathname)) failures.push(`${web(file)} names ${image}, which was not built.`);
 }
 
 // 5. Inline script and style.
