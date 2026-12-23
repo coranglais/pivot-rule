@@ -4,7 +4,8 @@
 
 # Pivot Rule
 
-Requirements are in `docs/PRODUCT_BRIEF.md`. Decisions are in
+Requirements are in `docs/PRODUCT_BRIEF.md`. How project descriptions and site
+copy are written is in `docs/EDITORIAL_BRIEF.md`. Decisions are in
 `docs/DECISIONS.md`, which is append-only: a reversal is a new entry that begins
 "Supersedes: D-0nn".
 
