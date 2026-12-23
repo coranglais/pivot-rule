@@ -1,0 +1,52 @@
+---
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import ArticleList from '../components/ArticleList.astro';
+import { getArticles, getPage, getProjects } from '../lib/content';
+
+const page = await getPage('home');
+const { Content } = await render(page);
+const projects = await getProjects();
+const recent = (await getArticles()).slice(0, 3);
+---
+
+<Base description={page.data.description}>
+  <section class="intro" data-provisional={page.data.provisional ? '' : undefined}>
+    {page.data.provisional && <p class="provisional">Provisional text for template review.</p>}
+    {page.data.eyebrow && <p class="label">{page.data.eyebrow}</p>}
+    <h1>{page.data.title}</h1>
+    <div class="prose">
+      <Content />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="projects">
+    <div class="section-head">
+      <h2 class="label" id="projects">Selected projects</h2>
+    </div>
+    <ul class="grid">
+      {
+        projects.map((project) => (
+          <li>
+            <ProjectCard project={project} />
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  {
+    recent.length > 0 && (
+      <section class="section" aria-labelledby="writing">
+        <div class="section-head">
+          <h2 class="label" id="writing">
+            Recent writing
+          </h2>
+          <a href="/writing/">All writing</a>
+        </div>
+        <ArticleList articles={recent} />
+      </section>
+    )
+  }
+</Base>
