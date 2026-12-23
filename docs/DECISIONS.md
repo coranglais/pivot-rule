@@ -399,3 +399,62 @@ The homepage keeps its current structure, with no further broad redesign for
 now. David judges that the remaining flatness comes from provisional card text
 and the absence of project-specific artifacts, so the homepage is revisited
 only once real project content starts replacing the placeholders.
+
+## D-026 — The mark is final
+
+2026-12-23 · decided by David
+
+David approved the "Refined" weight of the Diagonal mark from D-025 exactly as
+rendered: an irregular four-sided region with a long rising edge, and an arrow
+from its lower vertex along about two thirds of that edge. Legibility at actual
+masthead and favicon size took precedence over how it looks enlarged. There is
+to be no further exploration or geometric adjustment.
+
+The unselected weights and the review page are removed. `src/lib/mark.ts` now
+describes one mark, and the masthead, the favicon and the social sharing image
+are all drawn from it.
+
+The default social sharing image, deferred in D-020, now exists as
+`public/og.png`: the mark in the accent color, the wordmark, David's name and
+the site address on the light palette. It is captured from a development-only
+page and committed, because rendering text during the build would depend on
+the fonts installed on the build machine. The readme gives the steps.
+
+## D-027 — An editorial brief governs project descriptions and site copy
+
+2026-12-23 · decided by David
+
+`docs/EDITORIAL_BRIEF.md` records the principles for project descriptions and
+professional-facing website copy: first person, precise, understated, concrete
+examples over assertions, candid about AI involvement and about limitations,
+accurate about what is deployed, released, experimental or unfinished. It also
+lists what to avoid, including promotional language, résumé entries dressed
+as narrative, and job-search positioning.
+
+It does not govern David's own articles.
+
+The five project entries are to be drafted from the reviewed dossiers under
+this brief. A written draft is not an approved one: each entry stays
+provisional until David approves it (D-016).
+
+## D-028 — Project pages may offer downloadable resources
+
+2026-12-23 · decided by David
+
+- Project detail pages may offer downloadable supplementary resources where
+  they give the reader something of real value.
+- The first is the Musician Genealogy Project's one-page overview, offered as
+  "Project overview (PDF)" beside the project's other resource links near the
+  top of its detail page.
+- PDFs are hosted by Pivot Rule itself.
+- The MGP document keeps its own visual identity, subject to factual and
+  editorial review before publication.
+- Downloadable resources are optional. Other projects do not need equivalent
+  documents.
+- Download links do not appear on homepage cards.
+- The implementation is to be a small optional field in the content schema, not
+  a template exception for one project.
+
+Not yet done, by decision: the PDF is not in this repository, the document has
+not been modified, and the schema field does not exist. These are handled with
+project imagery after editorial review.

@@ -17,11 +17,12 @@ nothing is deployed.
 | `src/pages/`, `src/layouts/`, `src/components/` | Templates |
 | `src/styles/global.css` | The whole stylesheet: colors, typefaces, layout |
 | `src/lib/mark.ts` | The geometry of the mark, used by the masthead and the favicon |
-| `src/site.config.ts` | Site name, chosen mark, Formspree form ID, footer links |
-| `public/` | Files served as they are: two small scripts and the response headers |
+| `src/site.config.ts` | Site name, favicon color, social image, Formspree form ID, footer links |
+| `public/` | Files served as they are: two small scripts, the social sharing image and the response headers |
 | `fixtures/` | Sample articles for viewing the writing templates. Never published |
 | `scripts/verify-dist.mjs` | Checks the built site before it can be published |
 | `docs/PRODUCT_BRIEF.md` | What the site is for and what it must do |
+| `docs/EDITORIAL_BRIEF.md` | How project descriptions and site copy are written |
 | `docs/DECISIONS.md` | Decisions and their reasoning, append-only |
 | `docs/house-rules/` | The working agreements this project follows, copied from [coranglais/house-rules](https://github.com/coranglais/house-rules) at `v2.1` |
 | `CLAUDE.md` | Instructions for AI coding agents working in this repository |
@@ -53,9 +54,8 @@ local check until this is run. CI runs the same check regardless.
 | `npm run build` | The publishing build. As above, but provisional text fails it |
 | `npm run preview` | Serves the last build from `dist/` |
 
-On the development server only, http://localhost:4321/review/ shows the
-candidate marks enlarged, at masthead size and as favicons, in light and dark.
-That page is never built.
+On the development server only, http://localhost:4321/og-card/ shows the
+artwork for the social sharing image. That page is never built.
 
 The contact form appears on About only on the development server until
 `formspreeId` is set in `src/site.config.ts`.
@@ -76,6 +76,22 @@ The contact form appears on About only on the development server until
 
 CI runs on `main` and `deploy`. On `deploy` it runs the publishing build; on
 `main` it runs `build:review`, so work can continue while text is provisional.
+
+## Social sharing image
+
+`public/og.png` is the image link previews show. It is a committed file, 1200
+by 630 pixels, drawn by the development-only page `/og-card/` from the same
+mark geometry, typefaces and colors as the site. To regenerate it after a
+change to any of those, run the development server and capture that page at
+exactly that size, for example with headless Edge or Chrome:
+
+```
+msedge --headless=new --hide-scrollbars --force-device-scale-factor=1 \
+  --window-size=1200,630 --screenshot=public/og.png http://localhost:4321/og-card/
+```
+
+It is captured, not generated in the build, because rendering text in a build
+would depend on the fonts installed on the build machine.
 
 ## Adding a project
 
