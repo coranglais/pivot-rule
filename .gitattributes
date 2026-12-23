@@ -1,0 +1,12 @@
+# One line-ending convention on every machine. The repository is worked on from
+# Windows and other systems, and the Git hook in .githooks/ must keep LF endings
+# to run under sh.
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.avif binary
+*.ico binary
+*.woff2 binary
