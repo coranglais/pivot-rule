@@ -1,0 +1,89 @@
+---
+// One route produces both the writing index (/writing/) and every article
+// (/writing/<slug>/). With no published articles it produces nothing at all,
+// so an empty Writing section never exists on the public site.
+import { getEntry, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ArticleList from '../../components/ArticleList.astro';
+import FormattedDate from '../../components/FormattedDate.astro';
+import { getArticles, type Article } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const articles = await getArticles();
+  if (articles.length === 0) return [];
+  return [
+    { params: { slug: undefined }, props: { articles } },
+    ...articles.map((article) => ({ params: { slug: article.id }, props: { article } })),
+  ];
+}
+
+type Props = { articles: Article[]; article?: undefined } | { article: Article; articles?: undefined };
+
+const { article, articles } = Astro.props;
+
+const rendered = article ? await render(article) : undefined;
+const projects = article
+  ? (await Promise.all(article.data.projects.map((ref) => getEntry(ref)))).filter(
+      (project) => project !== undefined,
+    )
+  : [];
+---
+
+{
+  articles && (
+    <Base title="Writing" description="Articles by David de la Nuez, newest first.">
+      <h1>Writing</h1>
+      <ArticleList articles={articles} />
+    </Base>
+  )
+}
+
+{
+  article && rendered && (
+    <Base
+      title={article.data.title}
+      description={article.data.description}
+      published={article.data.published}
+      updated={article.data.updated}
+    >
+      <article>
+        <header class="narrow">
+          <p class="label">
+            <a href="/writing/">Writing</a>
+          </p>
+          <h1>{article.data.title}</h1>
+          <p class="dateline">
+            Published <FormattedDate date={article.data.published} />
+            {article.data.updated && (
+              <>
+                {' · Updated '}
+                <FormattedDate date={article.data.updated} />
+              </>
+            )}
+          </p>
+        </header>
+
+        <hr class="narrow" />
+
+        <div class="prose">
+          <rendered.Content />
+        </div>
+      </article>
+
+      {projects.length > 0 && (
+        <section class="section narrow" aria-labelledby="related">
+          <h2 class="label" id="related">
+            Related projects
+          </h2>
+          <ul>
+            {projects.map((project) => (
+              <li>
+                <a href={`/projects/${project.id}/`}>{project.data.title}</a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </Base>
+  )
+}

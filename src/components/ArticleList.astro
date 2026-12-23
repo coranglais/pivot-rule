@@ -1,0 +1,26 @@
+---
+import FormattedDate from './FormattedDate.astro';
+import type { Article } from '../lib/content';
+
+interface Props {
+  articles: Article[];
+}
+
+const { articles } = Astro.props;
+---
+
+<ul class="articles">
+  {
+    articles.map((article) => (
+      <li>
+        <p class="dateline">
+          <FormattedDate date={article.data.published} />
+        </p>
+        <h3>
+          <a href={`/writing/${article.id}/`}>{article.data.title}</a>
+        </h3>
+        <p>{article.data.description}</p>
+      </li>
+    ))
+  }
+</ul>
