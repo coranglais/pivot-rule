@@ -16,7 +16,11 @@ const href = `/projects/${project.id}/`;
   <h3><a href={href}>{title}</a></h3>
   <p>{summary}</p>
   {tech.length > 0 && <p class="tech">{tech.join(' · ')}</p>}
-  <p class="more">
-    <a href={href} aria-label={`About ${title}`}>Read more <span aria-hidden="true">&rarr;</span></a>
+  {
+    /* The title above is the link that keyboards and screen readers use. This
+       one repeats it for the eye, so it is kept out of the tab order. */
+  }
+  <p class="more" aria-hidden="true">
+    <a href={href} tabindex="-1">Read more &rarr;</a>
   </p>
 </article>
