@@ -18,5 +18,8 @@ export const SITE = {
   formspreeId: '',
 
   // Shown in the footer.
-  links: [{ label: 'GitHub', href: 'https://github.com/coranglais' }],
+  links: [
+    { label: 'GitHub', href: 'https://github.com/coranglais' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/daviddelanuez' },
+  ],
 };
