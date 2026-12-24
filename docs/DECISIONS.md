@@ -458,3 +458,29 @@ provisional until David approves it (D-016).
 Not yet done, by decision: the PDF is not in this repository, the document has
 not been modified, and the schema field does not exist. These are handled with
 project imagery after editorial review.
+
+## D-029 — Editorial rulings for the project drafts
+
+2026-12-23 · decided by David
+
+Before the five project pages were drafted, David settled the questions the
+source material raised. They are now part of `docs/EDITORIAL_BRIEF.md`.
+
+- **Ownership.** All five projects are his own, conceived and built from
+  nothing. Pages show that through substance and do not suggest he inherited a
+  product or built to another's specification. Creating a product is distinct
+  from typing every line of it; AI-assisted implementation does not reduce
+  ownership of the problem, the conception, the architecture or the decisions.
+- **AI involvement.** Candid, without a disclaimer on every page. The House
+  Rules and Pivot Rule pages explain the method; other pages mention it where it
+  bears on their story.
+- **Incidents.** The portfolio is not an incident register. A security incident
+  in one project is left out entirely, and where two accounts of an incident
+  disagree on its timing, the page tells the lesson and not the timing.
+- **Status.** Pre-release software is described as pre-release, with no implied
+  production release or outside adoption.
+- **Links.** Private repositories are not linked; public sites are.
+- **People.** Musicians and teaching relationships already on a project's
+  public site may be named and illustrated.
+- **Pivot Rule's own page** is written for the launched site, with every claim
+  that depends on the launch flagged for verification before publication.

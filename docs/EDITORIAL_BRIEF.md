@@ -1,6 +1,6 @@
 # Pivot Rule: Editorial Brief
 
-**Approved by David de la Nuez, 2026-12-23.** Recorded as D-027 in
+**Approved by David de la Nuez, 2026-12-23.** Recorded as D-027 and D-029 in
 `docs/DECISIONS.md`.
 
 ## Scope
@@ -41,6 +41,45 @@ authorial choices stand there.
 - Sanitized success stories.
 - Job-search positioning or calls to prospective employers.
 - Forced narrative uniformity across projects.
+
+## Ownership
+
+All five projects are things David conceived and developed from the ground up.
+Each page makes that apparent through its origin story, product decisions,
+architecture and engineering narrative.
+
+- Do not imply that he inherited an existing product or implemented someone
+  else's specification.
+- Distinguish original product creation from personally handwriting every line
+  of code. AI-assisted implementation does not diminish ownership of the
+  problem, the conception, the architecture or the technical decisions.
+- Show this through the substance of each project. Do not repeat a stock phrase
+  such as "zero-to-one" from page to page.
+
+## AI involvement
+
+Be candid about AI involvement without diminishing David's engineering
+contribution. He retains architectural authority, makes the technical
+decisions, investigates problems, directs implementation and reviews the
+resulting work.
+
+- Do not append an AI disclaimer to every project.
+- The House Rules and Pivot Rule pages are the natural places to explain his
+  AI-assisted development method in depth.
+- Elsewhere, discuss AI involvement where it is relevant to that project's
+  particular engineering story.
+
+## Status and incidents
+
+- Describe pre-release software as pre-release. Do not imply a production
+  release or outside adoption that the evidence does not show.
+- The portfolio is not an internal incident register. Security incidents and
+  defect inventories stay out of it. An engineering lesson can be told without
+  the incident's forensic detail.
+- Private repositories are not linked. A project with a public website links to
+  that.
+- People and relationships already documented on a project's public site may
+  be named.
 
 ## What a project page should communicate
 
