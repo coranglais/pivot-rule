@@ -1,7 +1,7 @@
 # Pivot Rule: Editorial Brief
 
-**Approved by David de la Nuez, 2026-12-23.** Recorded as D-027 and D-029 in
-`docs/DECISIONS.md`.
+**Approved by David de la Nuez, 2026-12-23; balance section added 2026-12-26.**
+Recorded as D-027, D-029 and D-030 in `docs/DECISIONS.md`.
 
 ## Scope
 
@@ -41,6 +41,20 @@ authorial choices stand there.
 - Sanitized success stories.
 - Job-search positioning or calls to prospective employers.
 - Forced narrative uniformity across projects.
+
+## Balance
+
+A project page is about the product first: why David conceived it, what moved
+him to build it, the design decisions he made, and what it actually does.
+
+- Keep an engineering anecdote when it is especially instructive. One told well
+  is usually enough.
+- Do not let a page become a series of postmortems or an inventory of defects.
+  Stories that do not fit are possible material for David's own articles.
+- Prefer the general point to incidental specifics such as exact timeout
+  values.
+- State what is missing briefly. A closing list of everything unbuilt is a
+  defect inventory by another name.
 
 ## Ownership
 

@@ -484,3 +484,36 @@ source material raised. They are now part of `docs/EDITORIAL_BRIEF.md`.
   public site may be named and illustrated.
 - **Pivot Rule's own page** is written for the launched site, with every claim
   that depends on the launch flagged for verification before publication.
+
+## D-030 — Project pages lead with the product, not with postmortems
+
+2026-12-26 · decided by David
+
+The first drafts of the five project pages were reviewed independently. They
+were factually sound but leaned too far toward engineering postmortems: several
+pages were mostly a sequence of bugs and their fixes.
+
+The revision rebalances each page toward original conception, motivation,
+design decisions and actual functionality. An especially instructive anecdote
+stays; the others are cut and remain available as material for David's own
+articles. The principle is added to `docs/EDITORIAL_BRIEF.md` under "Balance".
+
+Rulings made with the revision:
+
+- The Pivot Rule page names its collaborators: ChatGPT for product, design and
+  editorial work and independent review, and Claude Code for implementation.
+  David keeps architectural authority and the final decision.
+- The Musician Genealogy Project page states David's connection to the
+  subject: he plays oboe in several New York City ensembles.
+- The Cuando page separates activity records, which stay on the device unless
+  the user exports or backs them up, from diagnostic crash reporting. It makes
+  no absolute claim that nothing leaves the device.
+- Shipnotes has not been used for an actual app release, confirmed by David on
+  2026-12-26.
+- The site is described as having no application server, not as running no
+  code: it uses a little client-side JavaScript. The masthead and favicon are
+  generated from the mark's definition, while the social sharing image is
+  captured from it separately, so the three share a source but the image can
+  fall out of date.
+
+All five entries remain provisional.
