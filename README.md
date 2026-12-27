@@ -4,9 +4,8 @@ Source for [pivotrule.com](https://pivotrule.com), the technical portfolio and
 developer blog of David de la Nuez. The name comes from mathematical
 optimization: a pivot rule decides which step the simplex method takes next.
 
-**Status, 2026-12-22:** the site's foundation is built and runs locally. Project
-and page text is provisional, the design alternatives are awaiting review, and
-nothing is deployed.
+**Status, 2026-12-27:** the content is approved and the publishing build passes.
+The site is not deployed yet. `docs/LAUNCH.md` lists what remains.
 
 ## What is here
 
@@ -24,6 +23,7 @@ nothing is deployed.
 | `docs/PRODUCT_BRIEF.md` | What the site is for and what it must do |
 | `docs/EDITORIAL_BRIEF.md` | How project descriptions and site copy are written |
 | `docs/DECISIONS.md` | Decisions and their reasoning, append-only |
+| `docs/LAUNCH.md` | The launch checklist: what is verified, and the remaining steps in order |
 | `docs/house-rules/` | The working agreements this project follows, copied from [coranglais/house-rules](https://github.com/coranglais/house-rules) at `v2.1` |
 | `CLAUDE.md` | Instructions for AI coding agents working in this repository |
 | `.githooks/`, `.github/workflows/` | The commit subject check, locally and in CI |
@@ -57,8 +57,10 @@ local check until this is run. CI runs the same check regardless.
 On the development server only, http://localhost:4321/og-card/ shows the
 artwork for the social sharing image. That page is never built.
 
-The contact form appears on About only on the development server until
-`formspreeId` is set in `src/site.config.ts`.
+The contact form on About posts to the Formspree form named by `formspreeId`
+in `src/site.config.ts`. Do not send test messages from the development server:
+the form's project accepts messages only from pivotrule.com and treats
+anything else as spam (D-033).
 
 ## Gates
 
@@ -222,4 +224,7 @@ extend to the second, third and fourth rows.
 | `pivotrule.com` uses Namecheap nameservers and has five MX records for email forwarding | 2026-12-22, public DNS lookup |
 | The current Astro release is 7.5.3 and needs Node 22.23.4 or later | 2026-12-22, npm registry |
 | Keyboard walk-through: tab order on six pages, skip link, theme control with Enter and Space, theme persistence, form labels, honeypot unreachable, visible focus outline on every stop | 2026-12-23, real key events sent to headless Edge over the DevTools protocol, 0 problems |
+| First CI run on `main` passes: commit subjects, install, build | 2026-12-27, GitHub Actions run 52152387056 |
+| Formspree form `mwlbadbk` exists and allows cross-origin requests from `https://pivotrule.com` | 2026-12-27, GET and OPTIONS requests only |
+| Built site under its real headers: no Content-Security-Policy violations on any page; contact form validation, success and failure paths | 2026-12-27, headless Edge, requests to Formspree intercepted |
 | Current major versions of the CI actions: `actions/checkout` v7, `actions/setup-node` v7 | 2026-12-22, GitHub releases |
