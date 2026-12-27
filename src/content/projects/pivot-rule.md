@@ -30,7 +30,7 @@ Each decision is recorded with its reasoning in a log in the repository.
 
 ## Managing content
 
-I wanted the source code to be public, without making my unpublished writing public by extension. Conveniently, before the site took shape, I'd already been tracking writing inspiration in a private repository, a natural workspace for drafts.  Publishing an article means moving an approved Markdown file into this website's repository.  Despite the modest scope of th site, I applied the same [House Rules](/projects/house-rules/) I use elsewhere to its development.
+I wanted the source code to be public, without making my unpublished writing public by extension. Conveniently, before the site took shape, I'd already been tracking writing inspiration in a private repository, a natural workspace for drafts.  Publishing an article means moving an approved Markdown file into this website's repository.  Despite the modest scope of the site, I applied the same [House Rules](/projects/house-rules/) I use elsewhere to its development.
 
 The engineering is deliberately unremarkable. I would rather spend time writing for Pivot Rule than maintaining it.
 
