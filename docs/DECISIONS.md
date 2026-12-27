@@ -517,3 +517,15 @@ Rulings made with the revision:
   fall out of date.
 
 All five entries remain provisional.
+
+## D-031 — Project imagery waits until after launch
+
+2026-12-27 · decided by David
+
+The site launches with text-only project cards and project pages. Screenshots,
+diagrams and other project imagery are added afterwards.
+
+Until then no placeholder imagery is introduced, and the layouts are not
+redesigned to compensate for its absence. The optional `image` field in the
+project schema stays as it is, unused. The homepage and project pages were
+reviewed in their text-only state on 2026-12-27 at desktop and mobile widths.
