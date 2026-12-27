@@ -15,9 +15,9 @@ links:
 provisional: true
 ---
 
-I play oboe in several New York City ensembles. Like most musicians, I can tell you who I studied with, and the Musician Genealogy Project grew out of wondering where that line goes next: who taught my teacher, and who taught them?
+I am a multi-instrumentalist whose primary instrument is the oboe.  I rehearse and perform regularly in the New York City community ensemble circuit. Oboists have a reputation for being a persnickety bunch with a particular interest in pedagogical lineage: the urge to ask an oboist one hasn't met before "Who was your teacher?" is strong.  In the American school of oboe playing, how many generations one is removed from Marcel Tabuteau is not an unusual curiosity to have (not unlike the Erdős number in mathematics).  A blog post by oboist Danny Cruz once effectively proposed having a database that tracked that lineage.
 
-Two sites had already done careful work on the question, pianist-genealogy.com and oboefiles.com. What I wanted to add was a way to see a lineage instead of looking it up in a table: a tree you can walk, with teachers above and students below.
+Independent researcher Robert Craig gifted the piano world a wonderful passion project that tracks these same kinds of lineages in the classical piano world. With these two influences and the rise of AI-assisted coding, it was almost embarrassingly obvious to me that there ought to be a modern website to track "who taught my teacher, and who taught them", across all instruments that have this tradition.  In particular, I wanted to add a way to visualize a lineage instead of looking it up in a table: a tree one can walk, with teachers above and students below.
 
 The project's motto is "Every teacher matters. Every lineage counts." I treat it as a design constraint more than a slogan. A genealogy of musicians drifts easily toward a hall of fame, where the lines worth drawing are the ones that pass through famous players and famous conservatories. Most teaching does not happen there. So the project records a teaching relationship regardless of who is in it. It is non-commercial, it needs no account to browse, and anyone can contribute. That last commitment shaped most of the design.
 
@@ -29,14 +29,12 @@ Historical records are rarely tidy, and I tried not to pretend otherwise. A rela
 
 ## In their own words
 
-A structured form is the obvious way to collect lineage data, and the site has one. It is also a good way to lose the contributors I most wanted: people who know exactly who they studied with, and where, and have no interest in learning my schema. So a contributor can instead describe their musical education in plain language, and a language model turns that description into candidate records.
+A structured form is the naive way to collect lineage data, so the site has one. It is also a good way to lose the contributors I most wanted: people who know exactly who they studied with, and where, and have no interest in learning my schema. So a contributor can instead describe their musical education in plain language, and a language model turns that description into candidate records.
 
 I treat the model's output the way I would treat any input from a stranger. The model is given no database context, the contributor's text is marked as untrusted before it is sent, and what comes back is checked against a schema and against the site's reference tables before anything is written. The contributor confirms by email. The records stay invisible to the public while pending, and nothing is published until an editor approves it, record by record.
 
 I tried a smaller, cheaper model for this job. It expanded names incorrectly and got dates wrong. In a genealogy, a plausible wrong date is worse than a missing one, so the parser uses the more capable model and I accept the cost. I had thought of the model tier as a budget setting. Here it turned out to be a correctness setting.
 
-Depending on someone else's service also meant deciding what happens when it is slow or unavailable. The call is tightly bounded, and when a parse fails for reasons that are not the contributor's, they get their daily allowance back.
-
 ## Where it stands
 
-The site is live and anyone can use it. It launched with oboe and is built for any instrument; the starting data already includes a few cellists and a piano lineage that runs back to Beethoven. It is also unfinished. It is designed for a desktop browser, and search does not yet forgive typos.
+The site is live and anyone can use it. It launched with a seed of oboe data gathered from online sources, but is built for any instrument.  There have been some ad hoc additions, as I have only soft-launched it.  It includes a few cellists and the piano lineage of a dear friend that runs back to Beethoven(!). It is also unfinished. It is designed for a desktop browser, and search does not yet forgive typos. Fuzzy matching is on the roadmap. Searching across languages presents its own challenges, too: Rachmaninoff, Rachmaninov and Рахманинов are all the same person, after all.
