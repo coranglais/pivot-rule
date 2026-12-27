@@ -1,6 +1,6 @@
 ---
 title: Shipnotes
-summary: A command-line tool that prepares a Flutter app release in one run, drafting Play Store release notes in several languages and stopping for my review before anything irreversible.
+summary: A command-line tool that prepares a Flutter app release in one run, including release notes in every language the app supports, with a human review before anything irreversible.
 order: 3
 status: Public, MIT licensed. Not yet used for a production release.
 tech:
@@ -13,34 +13,26 @@ links:
 provisional: true
 ---
 
-Releasing a Flutter app to the Play Store is a string of small chores. Check that the repository is in a fit state. Work out the next version. Read back through the commits since the last release and turn them into notes a user would understand. Write those notes again for every language in the store listing, each under the store's character limit. Commit, tag, push, build. None of it is difficult, and all of it comes round again at the next release.
+Shipnotes sits where three long-standing interests of mine meet: automating repetitive, error-prone work, languages and software localization, and designing automated processes that can be trusted.
 
-I recognized that routine while preparing releases of [Cuando](/projects/cuando/), my Android app, which is still pre-release. Shipnotes is the tool I designed to do it in one run. I built it for Cuando first and for the general case of an independent developer shipping a Flutter app. It is a local command-line program with no server and no telemetry.
+Preparing a release is a run of small chores. Check the repository, work out the next version, turn the commits since the last release into notes a user would understand, then commit, tag, push and build. [Cuando](/projects/cuando/), my Android app, has an interface in six languages, so those notes have to be written six times, each within the Play Store's character limit. Shipnotes does all of it in one run. I built it for Cuando first, with other independent Flutter developers in mind.
 
-## One run, one pause
+## One uncertain step in a predictable pipeline
 
-The tool runs an ordered list of steps and stops at the first failure. Each step records a digest of its inputs, so a run that is interrupted can be resumed: steps whose inputs have not changed are skipped. If I abort, it lists the uncommitted files and prints the commands to put things back.
+Almost everything Shipnotes does is ordinary, repeatable code: checks, version arithmetic, Git, the build. Each step records its inputs and its result, so a run that stops partway resumes at the first step that still has work to do.
 
-Almost all of it is ordinary deterministic code: version arithmetic, Git, the build. Exactly one step uses a language model, and its job is narrow. It drafts the release notes from the commit list, in each configured language. Then the tool stops. I read the drafts, edit them if needed, and confirm. That pause is the only place it waits for a person, and it sits before anything irreversible happens.
+One step is different. A language model drafts the release notes from the commit list, in every configured language. Its output varies from run to run and cannot be assumed correct, so I kept the task narrow and put controls around it.
 
-## Making the dry run safe
+- The character limit belongs to the Play Store formatter and is checked in code, not left to the prompt.
+- If a language comes back too long, the tool asks again, up to twice, for shorter versions of only the languages that are over. Then it stops retrying and reports which ones still are.
+- Then it pauses. I read the notes, edit them if I need to, and confirm before anything is committed, tagged or pushed.
 
-A dry run that changes things is worse than no dry run. An audit before the first release found that the version step wrote the new version to the project file even in a dry run, so a later real run could bump it twice or produce a tag that did not match its contents.
+The pause can be skipped for an unattended run. The length check is not skipped with it: it runs again on the files as they stand on disk, and going over the limit takes a separate, explicit flag.
 
-The fix was to split the step in two. The version is computed early and written late, immediately before the commit. Dry runs also stopped recording state, so a rehearsal cannot convince a real run that work has already been done.
-
-## Who owns the character limit
-
-The Play Store caps the length of release notes, and a model asked for a short text in several languages can overshoot in one of them. I made the limit the property of the Play Store formatter, not of global configuration, because it is the store's rule and another destination would have its own.
-
-A language that comes back too long gets a small, fixed number of targeted retries. After that the tool stops trying and hands it to me with a warning. The limit is checked again after my edits, from the files on disk, and the flag that skips the confirmation prompt does not skip that check.
-
-## How it was built
-
-I wrote the design and the task plan. Claude Code implemented against them one task at a time, with my sign-off on each, and I reviewed the results. The method is described more fully on the [House Rules](/projects/house-rules/) page.
-
-Preparing for the first real run also turned up a fault no test had caught: the tool wrote release tags in one form and looked for the previous one in another, so every release after the first would have summarized the project's entire history without an error. It now has a regression test.
+A dry run rehearses the release without changing the project. It does call the model, so the notes are real, but it writes them to a preview folder, leaves the version file alone, and skips the commit, tag, push and build.
 
 ## Where it stands
 
-Shipnotes has tagged releases and an offline test suite that drives the whole pipeline against a throwaway repository. It has not yet been used for an actual app release. Against a real app it has only been run as a dry run, and the last step, uploading to the Play Console, is still done by hand.
+Shipnotes is public under the MIT license. Its tests run offline and include one that drives the whole pipeline against a throwaway repository. It has not yet been used for a production release of an app: against Cuando it has only been run as a dry run. It produces the build, and uploading that build to the Play Console is still done by hand.
+
+I designed the tool and wrote its plan, and Claude Code implemented it under my review, in the way the [House Rules](/projects/house-rules/) page describes.
