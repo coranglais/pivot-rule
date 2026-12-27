@@ -529,3 +529,89 @@ Until then no placeholder imagery is introduced, and the layouts are not
 redesigned to compensate for its absence. The optional `image` field in the
 project schema stays as it is, unused. The homepage and project pages were
 reviewed in their text-only state on 2026-12-27 at desktop and mobile widths.
+
+## D-032 — Editorial approval of the launch content
+
+2026-12-27 · decided by David
+
+David approved the text of the homepage introduction, the About page and all
+five project pages: Musician Genealogy Project, Cuando, Shipnotes, AI
+Development House Rules and Pivot Rule. The pages went through agent drafts
+(D-027, D-029), an independent review and rebalancing (D-030), a from-scratch
+rewrite of Shipnotes, and David's own revisions, which are the final text.
+
+The `provisional` flag is removed from each approved page. One correction was
+made to approved prose with David's agreement, a typo on the Pivot Rule page.
+
+The contact section's copy is approved as built, with a serial comma added to
+its introduction: "Questions, corrections, and conversation are all welcome."
+
+## D-033 — The contact form is connected; clarification to D-009
+
+2026-12-27 · decided by David
+
+The contact form posts to Formspree form `mwlbadbk`, in David's existing
+account. The form ID is a public identifier and is in `src/site.config.ts`.
+
+D-009 said the form would be "restricted to `pivotrule.com`" as though the
+restriction were a property of the form. It is not. Formspree's domain
+restriction is set on a **project**, and applies to every form in it. David
+therefore created a separate Pivot Rule project to hold this form, so that its
+restriction can name pivotrule.com without affecting his personal site's form,
+which stays as it is. D-009 otherwise stands.
+
+Consequences:
+
+- A message sent from any other address, including Railway's generated one, is
+  treated as spam. The form is tested only on the production domain.
+- The restriction works from the referring origin. The site's
+  `Referrer-Policy: strict-origin-when-cross-origin` sends the origin on
+  cross-origin requests, which is what Formspree's documentation requires; a
+  policy of `no-referrer` or `same-origin` would cause every message to be
+  marked as spam (help.formspree.io, restrict-to-domain, checked 2026-12-22).
+  No page overrides the header.
+
+What the repository can and cannot show: the form exists and answers
+cross-origin requests from `https://pivotrule.com` (checked 2026-12-27 without
+submitting anything). Which project it belongs to, and where it delivers, are
+visible only in the Formspree dashboard.
+
+## D-034 — Editorial approval and deployment verification are separate
+
+2026-12-27 · decided by David
+
+The Pivot Rule project page says things that are true only once the site is
+deployed: that it is live at pivotrule.com, that pushing `main` publishes
+nothing, that CI runs on both branches. Its `provisional` flag blocked the
+deployment that would make them true.
+
+The flag means that text is not editorially approved (D-016). It was never a
+record of whether a page's statements had been verified in production. David
+has approved the text, so the flag comes off, and the publication gate is left
+exactly as it was: no bypass, no exception for one page.
+
+The deployment-dependent statements are verified separately, in this order:
+
+1. The site is deployed to Railway's generated address, which is treated as
+   public although nothing links to it.
+2. Every such statement is checked there (`docs/LAUNCH.md`).
+3. Only then is the custom domain attached. That is the moment of publication,
+   and the moment "Live at pivotrule.com" becomes true.
+
+If a statement fails its check, the configuration or, with David's approval,
+the text is corrected before the domain is attached.
+
+## D-035 — Deferred until after launch
+
+2026-12-27 · decided by David
+
+These are not part of the launch and are not to be started before it:
+
+- Project imagery (already D-031).
+- The Musician Genealogy Project overview PDF and the schema field for
+  downloadable resources (D-028).
+- The first article.
+- Mathematical typesetting and syntax highlighting (D-024), until an article
+  needs them.
+- The local draft desk (D-010). It was "last, and only if it stays small"; it is
+  now explicitly after launch. Ordinary Markdown preview is enough to write.
