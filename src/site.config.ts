@@ -14,7 +14,9 @@ export const SITE = {
   // The form ID from the Formspree dashboard: the last part of the endpoint
   // https://formspree.io/f/<id>. It is a public identifier, not a secret.
   // While it is empty, the contact form is left out of production builds.
-  formspreeId: '',
+  // This form belongs to a Formspree project of its own, restricted to
+  // pivotrule.com, so it accepts messages only from the published site (D-033).
+  formspreeId: 'mwlbadbk',
 
   // Shown in the footer.
   links: [

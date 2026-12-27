@@ -8,8 +8,9 @@ import { SITE } from '../site.config';
 const page = await getPage('about');
 const { Content } = await render(page);
 
-// Until the Formspree form exists, the contact section appears only on the
-// development server, where its layout can be reviewed.
+// The contact section needs a Formspree form ID in src/site.config.ts. Without
+// one it appears only on the development server, where its layout can be
+// reviewed.
 const showContact = SITE.formspreeId !== '' || import.meta.env.DEV;
 ---
 
@@ -29,7 +30,7 @@ const showContact = SITE.formspreeId !== '' || import.meta.env.DEV;
           Contact
         </h2>
         <ContactForm>
-          <p>Questions, corrections and conversation are all welcome.</p>
+          <p>Questions, corrections, and conversation are all welcome.</p>
         </ContactForm>
       </section>
     )
