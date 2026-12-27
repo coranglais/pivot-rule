@@ -9,7 +9,6 @@ links:
     href: https://github.com/coranglais/pivot-rule
   - label: Decision log
     href: https://github.com/coranglais/pivot-rule/blob/main/docs/DECISIONS.md
-provisional: true
 ---
 
 Pivot Rule is this website(!). I wanted a permanent home for my tech projects and my tech writing, so I decided early that the content is the asset and the website is only the delivery mechanism. So the content is portable Markdown, rendered to static pages when the site is built. There is no database, no application server and no content management system. A little JavaScript runs in your browser, for the light and dark control and the contact form, and that is all.

@@ -12,7 +12,6 @@ tech:
 links:
   - label: musician-genealogy.org
     href: https://www.musician-genealogy.org/
-provisional: true
 ---
 
 I am a multi-instrumentalist whose primary instrument is the oboe.  I rehearse and perform regularly in the New York City community ensemble circuit. Oboists have a reputation for being a persnickety bunch with a particular interest in pedagogical lineage: the urge to ask an oboist one hasn't met before "Who was your teacher?" is strong.  In the American school of oboe playing, how many generations one is removed from Marcel Tabuteau is not an unusual curiosity to have (not unlike the Erdős number in mathematics).  A blog post by oboist Danny Cruz once effectively proposed having a database that tracked that lineage.

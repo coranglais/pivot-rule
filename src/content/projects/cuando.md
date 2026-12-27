@@ -12,7 +12,6 @@ tech:
 links:
   - label: cuandoapp.com
     href: https://cuandoapp.com/
-provisional: true
 ---
 
 Cuando is Spanish for "when", the principal question the app answers. Create a log for anything that recurs (a rehearsal, a workout, a dose of medication) and one tap records that it just happened. Each log shows a running count and the time of the last event, with a history behind it and an agenda across all your logs.  Forgot to add it?  Tap to add, then edit the date and time.

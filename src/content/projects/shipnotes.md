@@ -10,7 +10,6 @@ tech:
 links:
   - label: Repository
     href: https://github.com/coranglais/shipnotes
-provisional: true
 ---
 
 Preparing a release is a run of small chores. Check the repository, work out the next version, turn the commits since the last release into notes a user would understand, then commit, tag, push and build. [Cuando](/projects/cuando/), my Android app, has an interface in six languages, so those notes have to be written six times, each within the Play Store's character limit. Shipnotes does all of it in one run. I built it for Cuando first, with other independent Flutter developers in mind.

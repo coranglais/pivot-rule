@@ -6,7 +6,6 @@ status: Public and versioned, in use on my own projects
 links:
   - label: Repository
     href: https://github.com/coranglais/house-rules
-provisional: true
 ---
 
 I build software with AI coding agents, and I work alone. I decide the architecture, make the technical decisions, investigate the problems, direct the implementation and review what comes back. What I don't have is a team.  I work on several machines, in scattered sessions, directing agents that hold context I can't see and that sometimes report state they aren't actually reading.

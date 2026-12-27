@@ -1,7 +1,6 @@
 ---
 title: About
 description: About David de la Nuez and Pivot Rule.
-provisional: true
 ---
 
 I earned a BA in mathematics at Cornell, taking advantage of a liberal arts education to pursue coursework in linguistics, computer science, operations research, and music. All five subjects have stayed with me in one form or another.
