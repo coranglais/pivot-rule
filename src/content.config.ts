@@ -23,6 +23,10 @@ const projects = defineCollection({
         links: z.array(z.object({ label: z.string(), href: z.url() })).default([]),
         image: image().optional(),
         imageAlt: z.string().optional(),
+        // The project's own logo, shown small on its card and larger on its
+        // page. Optional. `dark` is the variant for dark backgrounds; without
+        // it, `light` is used in both themes.
+        logo: z.object({ light: image(), dark: image().optional() }).optional(),
         // True while the text is a stand-in. The production build refuses to
         // publish a page that is still provisional.
         provisional: z.boolean().default(false),

@@ -3,6 +3,7 @@ import { render } from 'astro:content';
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import ArticleList from '../../components/ArticleList.astro';
+import ProjectLogo from '../../components/ProjectLogo.astro';
 import { getArticlesAbout, getProjects, type Project } from '../../lib/content';
 
 export async function getStaticPaths() {
@@ -15,7 +16,7 @@ interface Props {
 }
 
 const { project } = Astro.props;
-const { title, summary, status, tech, links, image, imageAlt, provisional } = project.data;
+const { title, summary, status, tech, links, image, imageAlt, logo, provisional } = project.data;
 const { Content } = await render(project);
 const related = await getArticlesAbout(project.id);
 ---
@@ -24,9 +25,14 @@ const related = await getArticlesAbout(project.id);
   <article data-provisional={provisional ? '' : undefined}>
     <header>
       {provisional && <p class="provisional">Provisional text for template review.</p>}
-      <p class="label"><a href="/projects/">Projects</a></p>
-      <h1>{title}</h1>
-      <p class="lede">{summary}</p>
+      <div class:list={['project-head', logo && 'project-head--logo']}>
+        {logo && <ProjectLogo logo={logo} placement="page" />}
+        <div>
+          <p class="label"><a href="/projects/">Projects</a></p>
+          <h1>{title}</h1>
+          <p class="lede">{summary}</p>
+        </div>
+      </div>
 
       {
         (status || tech.length > 0 || links.length > 0) && (

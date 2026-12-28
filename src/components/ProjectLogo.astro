@@ -1,0 +1,42 @@
+---
+// A project's own logo, in the variant that suits the theme in force.
+//
+// Both variants are placed in the page and the stylesheet shows one of them,
+// following the system setting unless the reader has chosen a theme with the
+// footer control. A <picture> element with a media query would be simpler, but
+// it would ignore that manual choice.
+//
+// The alternative text is empty on purpose. The logo always sits beside the
+// project's title, so naming the project again would only repeat it.
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  logo: { light: ImageMetadata; dark?: ImageMetadata };
+  /** Where the logo is shown, which sets its size. */
+  placement: 'card' | 'page';
+}
+
+const { logo, placement } = Astro.props;
+const { light, dark } = logo;
+---
+
+<img
+  class:list={['logo', `logo--${placement}`, dark && 'logo--light']}
+  src={light.src}
+  width={light.width}
+  height={light.height}
+  alt=""
+  decoding="async"
+/>
+{
+  dark && (
+    <img
+      class:list={['logo', `logo--${placement}`, 'logo--dark']}
+      src={dark.src}
+      width={dark.width}
+      height={dark.height}
+      alt=""
+      decoding="async"
+    />
+  )
+}

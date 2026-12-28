@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets';
+import ProjectLogo from './ProjectLogo.astro';
 import type { Project } from '../lib/content';
 
 interface Props {
@@ -7,14 +8,21 @@ interface Props {
 }
 
 const { project } = Astro.props;
-const { title, summary, tech, image, imageAlt } = project.data;
+const { title, summary, tech, image, imageAlt, logo } = project.data;
 const href = `/projects/${project.id}/`;
 ---
 
 <article class="card" data-provisional={project.data.provisional ? '' : undefined}>
   {image && <Image src={image} alt={imageAlt ?? ''} widths={[480, 960]} sizes="(min-width: 44rem) 28rem, 100vw" />}
-  <h3><a href={href}>{title}</a></h3>
-  <p>{summary}</p>
+  <div class="card-body">
+    {
+      /* A logo floats at the top right, so the title and summary keep the same
+         position as on a card without one and simply wrap around it. */
+    }
+    {logo && <ProjectLogo logo={logo} placement="card" />}
+    <h3><a href={href}>{title}</a></h3>
+    <p>{summary}</p>
+  </div>
   {tech.length > 0 && <p class="tech">{tech.join(' · ')}</p>}
   {
     /* The title above is the link that keyboards and screen readers use. This

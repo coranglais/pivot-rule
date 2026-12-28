@@ -293,11 +293,17 @@ hr.narrow {
   border: 1px solid var(--rule);
   border-radius: 4px;
 }
-.card img {
+/* A project picture across the top of a card. A logo is a separate thing and
+   sits inside .card-body. */
+.card > img {
   display: block;
   width: 100%;
   margin-bottom: 1.25rem;
   border-bottom: 1px solid var(--rule);
+}
+.card-body {
+  /* Contains the floated logo, so the lines below the summary are unaffected. */
+  display: flow-root;
 }
 .card h3 {
   margin: 0 0 0.5rem;
@@ -322,6 +328,69 @@ hr.narrow {
   margin-top: auto;
   padding-top: 1rem;
   font-size: 0.9375rem;
+}
+
+/* ---------- Project logos ----------
+   A project may have a logo of its own, with a variant for each theme. Exactly
+   one is shown: the system setting decides unless the reader has chosen a
+   theme, in which case data-theme does. */
+
+.logo {
+  display: block;
+  width: auto;
+  max-width: none;
+}
+.logo--dark {
+  display: none;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .logo--light {
+    display: none;
+  }
+  :root:not([data-theme='light']) .logo--dark {
+    display: block;
+  }
+}
+:root[data-theme='dark'] .logo--light {
+  display: none;
+}
+:root[data-theme='dark'] .logo--dark {
+  display: block;
+}
+
+/* On a card the logo is modest: about two lines of the title tall. */
+.logo--card {
+  float: right;
+  height: 3rem;
+  /* The lower margin is kept small so that, beside a two-line title, the logo
+     ends before the summary starts and the summary keeps its full width. */
+  margin: 0.15rem 0 0.25rem 1rem;
+}
+
+/* On the project page it sits beside the header text, and above it where
+   there is no room beside. */
+.logo--page {
+  flex: none;
+  /* Without this a column layout stretches the image to the full width. */
+  align-self: flex-start;
+  height: 4.5rem;
+}
+.project-head--logo {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  max-width: var(--measure);
+}
+@media (min-width: 44rem) {
+  .project-head--logo {
+    flex-direction: row-reverse;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+  .logo--page {
+    height: 6.5rem;
+  }
 }
 
 /* ---------- Project and article headers ---------- */
