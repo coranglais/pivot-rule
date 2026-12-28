@@ -243,5 +243,8 @@ extend to the second, third and fourth rows.
 | Railway builds this project without extra configuration and serves it as static files; `_headers` is applied (all four headers present, including the Content-Security-Policy) and is not itself served | 2026-12-28, requests to the deployed site |
 | Railway serves `/about` and `/about/` alike with a 200, without redirecting; unknown addresses return 404 with the site's own page; `http://` redirects to `https://` | 2026-12-28, requests to the deployed site |
 | `https://pivotrule.com/` and `https://www.pivotrule.com/` both serve the site with valid certificates | 2026-12-28, requests from outside |
+| Pushing `main` does not change the live site; pushing `deploy` publishes about a minute after CI passes | 2026-12-28, requests to the live site before and after each push |
+| The contact form delivers a real message from the live site | 2026-12-28, test message by David |
+| `www.pivotrule.com` does not redirect to the bare domain; it serves the site | 2026-12-28, requests from outside, before and after a fresh release |
 | After the DNS change, pivotrule.com still has its five email-forwarding MX records and its SPF record | 2026-12-28, queried against 1.1.1.1 and 8.8.8.8 |
 | Current major versions of the CI actions: `actions/checkout` v7, `actions/setup-node` v7 | 2026-12-22, GitHub releases |

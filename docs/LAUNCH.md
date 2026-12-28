@@ -49,14 +49,22 @@ and against the custom domain.
 checks in section 4 were run on the generated address. Every check passed when
 run, so nothing false was published, but D-034's order was not followed.
 
+**Settled after launch, 2026-12-28:**
+
+| Check | Result |
+|---|---|
+| Contact form delivers | Pass: David sent a real message from the live site and it arrived |
+| `main` does not publish | Pass, observed from outside: after `main` was pushed to `10635d4` and CI passed (run 52234507932), the live site was unchanged for the minutes it was watched, on a request the edge had not cached. `deploy` was still at the previous commit |
+| `deploy` does publish | Pass: after `git push origin main:deploy`, CI passed with the strict build (run 52234962940) and the new release was live about a minute later |
+| A release replaces the cached pages | Pass: the new pages appeared without any cache purge |
+
 **Still open:**
 
 | Check | Why it is open |
 |---|---|
-| `www.pivotrule.com` redirects to `pivotrule.com` | It does not yet: `www` serves the site with a 200. The Edge Rule in section 5, step 4 is missing or not in effect (D-007) |
-| `main` does not publish; `deploy` does | Needs a push to each while watching Railway's Deployments tab. Until then the Pivot Rule page's "pushing `main` publishes nothing" rests on the service's branch setting alone |
+| `www.pivotrule.com` redirects to `pivotrule.com` | It does not: `www` serves the site with a 200, on cached and uncached addresses alike, and still did after a fresh release on 2026-12-28. A new deployment is therefore not what the Edge Rule needs; the rule in section 5, step 4 is missing or does not match (D-007). Both addresses work and canonical links name the bare domain, so this is a loose end, not an outage |
 | No running container | Visible only in the Railway dashboard |
-| Contact form delivers, with and without JavaScript | Needs a real message sent from `https://pivotrule.com/about/` |
+| Contact form without JavaScript | Not reported yet |
 | Link preview shows the mark image | Needs a preview checker or a draft post |
 | Independent review of the deployed site | ChatGPT and David |
 
