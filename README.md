@@ -4,8 +4,9 @@ Source for [pivotrule.com](https://pivotrule.com), the technical portfolio and
 developer blog of David de la Nuez. The name comes from mathematical
 optimization: a pivot rule decides which step the simplex method takes next.
 
-**Status, 2026-12-27:** the content is approved and the publishing build passes.
-The site is not deployed yet. `docs/LAUNCH.md` lists what remains.
+**Status, 2026-12-28:** live at https://pivotrule.com, served by Railway as a
+static site from the `deploy` branch. `docs/LAUNCH.md` records what was
+verified at launch and the few checks still open.
 
 ## What is here
 
@@ -188,9 +189,10 @@ enter this one. The site builds from this repository alone. See D-002 and D-010.
 - **Addresses need their trailing slash on the development server.**
   `trailingSlash: 'always'` in `astro.config.mjs` makes `/review` and `/about`
   answer 404, with a page suggesting `/review/` and `/about/` (checked
-  2026-12-23). Every link the site generates has the slash. What Railway does
-  with a slashless address in production is not documented and is to be tested
-  at the first deployment.
+  2026-12-23). Every link the site generates has the slash. In production
+  Railway is more lenient: it serves `/about` with a 200, the same page as
+  `/about/`, without redirecting (checked 2026-12-28). Each page's canonical
+  link names the address with the slash.
 - **Astro refuses a second development server** for the same project
   ("Another astro dev server is already running"). `astro dev --ignore-lock`
   with another `--port` starts one alongside.
@@ -227,4 +229,9 @@ extend to the second, third and fourth rows.
 | First CI run on `main` passes: commit subjects, install, build | 2026-12-27, GitHub Actions run 52152387056 |
 | Formspree form `mwlbadbk` exists and allows cross-origin requests from `https://pivotrule.com` | 2026-12-27, GET and OPTIONS requests only |
 | Built site under its real headers: no Content-Security-Policy violations on any page; contact form validation, success and failure paths | 2026-12-27, headless Edge, requests to Formspree intercepted |
+| First CI run on `deploy` passes with the strict publishing build | 2026-12-28, GitHub Actions run 52212181513 |
+| Railway builds this project without extra configuration and serves it as static files; `_headers` is applied (all four headers present, including the Content-Security-Policy) and is not itself served | 2026-12-28, requests to the deployed site |
+| Railway serves `/about` and `/about/` alike with a 200, without redirecting; unknown addresses return 404 with the site's own page; `http://` redirects to `https://` | 2026-12-28, requests to the deployed site |
+| `https://pivotrule.com/` and `https://www.pivotrule.com/` both serve the site with valid certificates | 2026-12-28, requests from outside |
+| After the DNS change, pivotrule.com still has its five email-forwarding MX records and its SPF record | 2026-12-28, queried against 1.1.1.1 and 8.8.8.8 |
 | Current major versions of the CI actions: `actions/checkout` v7, `actions/setup-node` v7 | 2026-12-22, GitHub releases |

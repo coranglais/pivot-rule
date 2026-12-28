@@ -22,6 +22,43 @@ nothing links to it, but anyone who has it can read the site.
 | Formspree form `mwlbadbk` exists and accepts cross-origin requests from `https://pivotrule.com` | 2026-12-27, GET and OPTIONS only, no submission |
 | First push of `main` | 2026-12-27, by David |
 | First CI run on `main` | 2026-12-27, run 52152387056, success |
+| Launch commits pushed to `main`; CI passes | 2026-12-28, run 52211905755 |
+| `deploy` branch created; CI passes with the strict publishing build | 2026-12-28, run 52212181513 |
+| Formspree project restriction and form confirmed | 2026-12-28, by David |
+| GitHub secret scanning and push protection enabled | 2026-12-28, by David |
+| Railway service created and custom domains attached; DNS changed | 2026-12-28, by David |
+
+## Results at launch, 2026-12-28
+
+Checked with read-only requests against `pivot-rule-production.up.railway.app`
+and against the custom domain.
+
+| Check | Result |
+|---|---|
+| All eight pages load with final text, no provisional marker, no Writing link | Pass |
+| Security headers | Pass: Content-Security-Policy, Referrer-Policy, X-Frame-Options and X-Content-Type-Options all present, matching `public/_headers` |
+| Trailing slash | `/about` returns 200 with the same page as `/about/`, no redirect. Acceptable; canonical links name the slashed address |
+| 404 page | Pass: 404 status with the site's "Page not found" page |
+| Development-only pages, `/writing/`, `/rss.xml`, `/_headers` | All 404, as intended |
+| `http://` | Redirects to `https://` |
+| HTTPS on `pivotrule.com` and `www.pivotrule.com` | Pass: both serve the site with valid certificates |
+| Email forwarding records | Pass: five MX records and the SPF record unchanged |
+| Contact form markup on the deployed About page | Pass: posts to form `mwlbadbk`; not submitted |
+
+**Departure from the planned order.** The custom domain was attached before the
+checks in section 4 were run on the generated address. Every check passed when
+run, so nothing false was published, but D-034's order was not followed.
+
+**Still open:**
+
+| Check | Why it is open |
+|---|---|
+| `www.pivotrule.com` redirects to `pivotrule.com` | It does not yet: `www` serves the site with a 200. The Edge Rule in section 5, step 4 is missing or not in effect (D-007) |
+| `main` does not publish; `deploy` does | Needs a push to each while watching Railway's Deployments tab. Until then the Pivot Rule page's "pushing `main` publishes nothing" rests on the service's branch setting alone |
+| No running container | Visible only in the Railway dashboard |
+| Contact form delivers, with and without JavaScript | Needs a real message sent from `https://pivotrule.com/about/` |
+| Link preview shows the mark image | Needs a preview checker or a draft post |
+| Independent review of the deployed site | ChatGPT and David |
 
 ## 1. Formspree
 
