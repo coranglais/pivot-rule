@@ -10,3 +10,8 @@
 *.avif binary
 *.ico binary
 *.woff2 binary
+
+# Logos copied from other projects are stored exactly as received, byte for
+# byte, including any embedded provenance metadata. Without this line the rule
+# above would rewrite their line endings on commit.
+src/assets/projects/*.svg -text

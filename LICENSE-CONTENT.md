@@ -35,5 +35,15 @@ those terms.
 | Typefaces: Source Serif 4 and Source Sans 3 | Installed from npm (`@fontsource-variable`), not stored in this repository; the build copies the font files into the published site | SIL Open Font License 1.1. https://openfontlicense.org/ |
 | Software dependencies | Installed from npm, not stored in this repository | Each package's own license |
 
+## Logos of David's other projects
+
+Some projects shown on this site have their own logos, stored under
+`src/assets/projects/`. They are David de la Nuez's branding for those projects,
+all rights reserved, and are not covered by the MIT License.
+
+| Logo | Files | Notes |
+|---|---|---|
+| Musician Genealogy Project | `mgp-logo-light.svg`, `mgp-logo-dark.svg` | Copied unchanged from that project's brand assets, including the content-credentials metadata embedded in each file. The letterforms are outlined from Archivo and the clef from Noto Music, both under the SIL Open Font License. |
+
 Any logo or screenshot that belongs to someone else will be listed here when it
 is added.
