@@ -16,6 +16,7 @@ verified at launch and the few checks still open.
 | `src/content.config.ts` | What frontmatter each kind of content must have |
 | `src/pages/`, `src/layouts/`, `src/components/` | Templates |
 | `src/styles/global.css` | The whole stylesheet: colors, typefaces, layout |
+| `src/assets/projects/` | Logos of the projects shown, stored exactly as received |
 | `src/lib/mark.ts` | The geometry of the mark, used by the masthead and the favicon |
 | `src/site.config.ts` | Site name, favicon color, social image, Formspree form ID, footer links |
 | `public/` | Files served as they are: two small scripts, the social sharing image and the response headers |
@@ -113,8 +114,17 @@ links:                    # optional
     href: https://github.com/...
 image: ./<slug>.png       # optional; put the file beside the Markdown
 imageAlt: What the image shows   # required when there is an image
+logo:                     # optional; the project's own logo
+  light: ../../assets/projects/<name>-light.svg   # for light backgrounds
+  dark: ../../assets/projects/<name>-dark.svg     # optional; for dark backgrounds
 ---
 ```
+
+A logo appears small at the top right of the project's card and larger in the
+header of its page, in the variant that suits the theme in force. A project
+without one simply has none; no space is reserved. Logo files are stored byte
+for byte as received (`.gitattributes` exempts them from line-ending
+conversion).
 
 The narrative below the frontmatter is ordinary Markdown. While the text is a
 stand-in, add `provisional: true`; remove it when the text is final.

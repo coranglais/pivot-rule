@@ -615,3 +615,37 @@ These are not part of the launch and are not to be started before it:
   needs them.
 - The local draft desk (D-010). It was "last, and only if it stays small"; it is
   now explicitly after launch. Ordinary Markdown preview is enough to write.
+
+## D-036 — Projects may show their own logo, starting with MGP
+
+2026-12-28 · decided by David
+
+D-031 deferred project imagery until after launch. The site is live, and this
+is the first addition. It is a logo, not a screenshot or diagram; those remain
+to come.
+
+- A project may have a logo of its own: an optional `logo` field in the project
+  schema with a `light` variant and an optional `dark` one. No other project
+  gets a placeholder, and no space is reserved on cards without one.
+- The Musician Genealogy Project uses its existing acronym logo, the M, a
+  treble clef standing for the G, and the P on a staff, without the full-name
+  lockup.
+- On a card the logo is 48 pixels tall at the top right, floated so that the
+  title and summary wrap around it. Titles and summaries therefore start at the
+  same height on every card, with or without a logo, and the two-column grid is
+  unchanged. On the project page it is 104 pixels tall beside the header text,
+  and 72 pixels tall above it on narrow screens.
+- The variant shown follows the system setting unless the reader has chosen a
+  theme with the footer control. Both variants are in the page and the
+  stylesheet shows one, because a `<picture>` element with a media query would
+  ignore the manual choice.
+- The logo has empty alternative text. It always sits beside the project's
+  title, so naming the project again would only repeat it.
+- The files are copied from the MGP project's brand assets and kept byte for
+  byte, including the C2PA content-credentials metadata embedded in each, which
+  records that the artwork was produced with Claude. David chose to keep that
+  provenance attached. The published files were compared with the sources by
+  checksum on 2026-12-28 and are identical; `.gitattributes` exempts them from
+  line-ending conversion so they stay that way.
+- The files live in this repository. The site has no runtime dependency on the
+  MGP website or repository.
