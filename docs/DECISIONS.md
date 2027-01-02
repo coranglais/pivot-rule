@@ -799,3 +799,19 @@ Cloudflare's dashboard snippet matches the tag in `src/layouts/Base.astro`,
 and that Cloudflare accepts reports from the site under its
 `Referrer-Policy: strict-origin-when-cross-origin`, since Cloudflare validates
 the hostname and requires the `Referer` header.
+
+## D-038 — Cuando shows its app icon
+
+2027-01-02 · decided by David
+
+Cuando's project entry uses the app's existing launcher icon as its logo,
+through the optional field from D-036. No schema or template change was needed.
+
+- The file is `cuando-icon-purple-v2.png`, copied unchanged from the Cuando
+  project's icon assets and compared with the source by checksum. It is 1024
+  pixels square and 35 KB, small enough to serve as it is.
+- One file serves both themes. The icon is a rounded purple tile with
+  transparent corners and carries its own ground, so it reads the same on the
+  light and dark palettes and needs no second variant.
+- Placement and size follow the MGP logo: 48 pixels on cards, 104 pixels on the
+  project page, 72 pixels above the title on narrow screens.
