@@ -649,3 +649,153 @@ to come.
   line-ending conversion so they stay that way.
 - The files live in this repository. The site has no runtime dependency on the
   MGP website or repository.
+
+## D-037 — Optional aggregate analytics through Cloudflare Web Analytics
+
+Supersedes: D-018 in part. Qualifies: D-020.
+
+2027-01-01 · decided by David
+
+### What is permitted and what is not
+
+Pivot Rule may measure readership and page performance in aggregate: how many
+times pages are viewed, where visits are referred from, which countries,
+browsers and device types they come from, and how quickly pages load.
+
+The following are prohibited, whatever the provider: tracking individual
+visitors, persistent visitor identifiers, cookies used for analytics,
+fingerprinting, advertising trackers, individual browsing histories and
+session recordings.
+
+The line between the two is this. Each page view produces one anonymous
+measurement about a page: its path, its referrer, its timings. Those
+measurements are counted and averaged for reporting. That is permitted. What
+is prohibited is anything that would tie measurements to a person: recognizing
+the same visitor on a later visit, joining one visitor's page views into a
+history, or telling one visitor from another. A measurement describes a page
+load. It must never describe a reader.
+
+### Provider
+
+Cloudflare Web Analytics is the first provider, using its manual JavaScript
+beacon, because the site is not proxied through Cloudflare. As its
+documentation stood on 2027-01-01, and on Cloudflare's own statements, which
+have not been verified independently:
+
+- The beacon "does not store any data in the browser or access any storage
+  data, such as cookies, localStorage, sessionStorage, IP address, or
+  IndexedDB".
+- Cloudflare says it does not fingerprint individuals by IP address, User
+  Agent string or other data, and that the IP address is discarded at its
+  nearest data center and not stored.
+- A visit is counted when a page view's referrer has a different hostname
+  from the site's. No visitor is identified to count it, and no count of
+  unique visitors is documented.
+- The only identifier the beacon sends is an ID for a single page load,
+  generated in the page and not kept.
+- It reports the path, the referrer, performance timings and Core Web Vitals,
+  the last with CSS selectors for the page elements measured.
+
+This is enough to satisfy the principles above. It is not a claim that
+readers are anonymous to Cloudflare, whose servers necessarily receive each
+request, and it is not a claim of compliance with any law. The site makes
+neither claim. The option Cloudflare documents for excluding visitors in the
+EU applies to sites proxied through Cloudflare; with the manual beacon every
+visitor's page view is reported.
+
+If Cloudflare's practice stops matching these statements, analytics are turned
+off, which takes one variable.
+
+### The exception to D-018
+
+D-018 stands, with one narrow exception. It allowed scripts only from the site
+itself and connections only to Formspree. When analytics are on, and only
+then, the policy also allows:
+
+- `https://static.cloudflareinsights.com` in `script-src`, for the beacon.
+- `https://cloudflareinsights.com` in `connect-src`, for its reports.
+
+These are the two origins Cloudflare's documentation names. Nothing else in the
+policy changes, and the rule against inline script and style is untouched: the
+beacon is an external script tag.
+
+The trade-off is accepted knowingly. The beacon is code that Cloudflare hosts
+and can change, running in the site's pages with the same access to them as
+the site's own scripts. Subresource Integrity would normally limit that risk
+by pinning the exact file, and it is not available: Cloudflare states that for
+the manual installation "there is no current way to safely apply an
+`integrity` attribute because we do not support version-pinning our beacon
+script". The site therefore trusts Cloudflare, and the security of Cloudflare's
+delivery of that file, for as long as analytics are on. What limits the
+exposure: the pages hold no accounts, sessions or secrets; the policy still
+confines what any script can load and where it can send; and the only data a
+visitor enters is the contact form. Copying the script into the repository
+would restore pinning but would run an unsupported, ageing copy against an
+endpoint Cloudflare says accepts only its own beacon, so it was not chosen.
+
+The exception covers this one script from this one origin. It is not a
+precedent for other third-party scripts, and the output check fails on any
+other script from another site.
+
+### The qualification of D-020
+
+D-020 chose self-hosted typefaces partly so that "no visitor's request goes to
+a third party". That remains true of the typefaces and of every build without
+analytics. With analytics on, each page view makes two requests to Cloudflare:
+one for the script and one to report. D-020's choice and its reasoning are
+unchanged; its sentence can no longer be read as a statement about the whole
+site.
+
+### Optional, and off by default
+
+The repository is public. A clone must not report to David's Cloudflare
+account and must not show a statement about analytics it does not have. So:
+
+- The site token is read from the environment variable
+  `CLOUDFLARE_ANALYTICS_TOKEN` when the site is built. Absent or empty means no
+  analytics. The token is not in the repository. It is a public identifier,
+  printed in every page that carries the beacon, not a secret.
+- It is honored only by the publishing build. The development server, the
+  fixtures preview and the review build run in other modes and ignore it. The
+  review build gained a mode of its own for this (`astro build --mode review`);
+  with no token its output is identical, file for file, to the publishing
+  build's (checked 2027-01-01).
+- `public/_headers` never names Cloudflare. A build hook adds the two origins
+  to the copy in `dist/` when, and only when, the pages it has just written
+  carry the beacon.
+- The About page states the use of analytics when, and only when, the beacon
+  is present. The wording is David's: "This site uses Cloudflare Web Analytics
+  to measure readership and page performance in aggregate. The analytics script
+  uses no cookies or persistent visitor identifiers." The second sentence is
+  about the analytics script on purpose: the site's own theme control keeps the
+  reader's light or dark choice in the browser's local storage.
+- The output check fails the build unless these agree: the beacon on every page
+  exactly once or on none, the two origins in the policy exactly when the
+  beacon is present, the statement on About likewise, no other script from
+  another site, and no beacon in a review build.
+
+The Pivot Rule project page said that the theme control and the contact form
+were all the JavaScript the site runs. David replaced that sentence with: "A
+little JavaScript runs in your browser for theme selection and the contact
+form. The site also supports optional, cookieless readership analytics."
+
+### Enabling it in production
+
+David creates the site in Cloudflare Web Analytics for the hostname
+`pivotrule.com`, sets `CLOUDFLARE_ANALYTICS_TOKEN` in the Railway service's
+variables and deploys. Removing the variable and deploying turns it off. The
+steps, and how to check the result in the browser and in Cloudflare's
+dashboard, are in the readme under "Readership analytics". No change to DNS,
+to the `deploy` branch or to CI is involved, and no credential is stored
+anywhere.
+
+### Not yet observed
+
+Checked locally on 2027-01-01 with a made-up token and Cloudflare's hosts
+unreachable, so that nothing was sent: the beacon, the policy and the statement
+appear together and are absent together. Still to be observed in production:
+that Railway passes the variable to the build of a static Website, that
+Cloudflare's dashboard snippet matches the tag in `src/layouts/Base.astro`,
+and that Cloudflare accepts reports from the site under its
+`Referrer-Policy: strict-origin-when-cross-origin`, since Cloudflare validates
+the hostname and requires the `Referer` header.

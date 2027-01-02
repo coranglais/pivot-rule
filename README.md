@@ -19,6 +19,8 @@ verified at launch and the few checks still open.
 | `src/assets/projects/` | Logos of the projects shown, stored exactly as received |
 | `src/lib/mark.ts` | The geometry of the mark, used by the masthead and the favicon |
 | `src/site.config.ts` | Site name, favicon color, social image, Formspree form ID, footer links |
+| `src/analytics.config.mjs`, `src/lib/analytics.ts` | The two addresses the optional analytics need, and the one test of whether they are on |
+| `.env.example` | The one optional environment variable, with nothing filled in |
 | `public/` | Files served as they are: two small scripts, the social sharing image and the response headers |
 | `fixtures/` | Sample articles for viewing the writing templates. Never published |
 | `scripts/verify-dist.mjs` | Checks the built site before it can be published |
@@ -52,7 +54,7 @@ local check until this is run. CI runs the same check regardless.
 | `npm run dev` | The site at http://localhost:4321/, as it would be published: Writing appears only if an article exists |
 | `npm run dev:fixtures` | The same, with the sample articles from `fixtures/writing/`, to see the writing templates |
 | `npm run check` | The analyzer alone |
-| `npm run build:review` | Analyzer, build and output check. Provisional text is reported and allowed |
+| `npm run build:review` | Analyzer, build and output check. Provisional text is reported and allowed. Never carries analytics |
 | `npm run build` | The publishing build. As above, but provisional text fails it |
 | `npm run preview` | Serves the last build from `dist/` |
 
@@ -76,7 +78,8 @@ anything else as spam (D-033).
    published, if a development-only page was built, if Writing pages or the feed
    exist without an article (or the reverse), if the sitemap or any internal
    link points at a page that was not built, or if any page carries inline
-   script or style.
+   script or style. It also fails unless analytics are all there or not there
+   at all: see "Readership analytics" below.
 
 CI runs on `main` and `deploy`. On `deploy` it runs the publishing build; on
 `main` it runs `build:review`, so work can continue while text is provisional.
@@ -157,6 +160,98 @@ recent writing and `/rss.xml` all appear by themselves. Check with
 - AI agents commit and do not push. They do not change hosting, DNS or any
   other external service.
 
+## Readership analytics
+
+The site can report aggregate readership and page performance through
+Cloudflare Web Analytics. It is optional and off by default: a clone builds
+with no analytics, no mention of them and the Content-Security-Policy exactly
+as committed. D-037 in `docs/DECISIONS.md` records what is permitted, what is
+prohibited and why.
+
+Analytics are on only when both of these hold:
+
+- the environment variable `CLOUDFLARE_ANALYTICS_TOKEN` is set and not empty
+  when the site is built, and
+- the build is the publishing build, `npm run build`.
+
+The development server, `npm run dev:fixtures` and `npm run build:review`
+ignore the variable. CI does not set it. When analytics are on, three things
+change together, and the output check fails the build if they do not:
+
+| What | Where it comes from |
+|---|---|
+| One `<script type="module">` tag for Cloudflare's beacon, before `</body>` on every page | `src/layouts/Base.astro` |
+| A two-sentence statement at the foot of About | `src/pages/about.astro` |
+| Two origins added to the policy in `dist/_headers`: `https://static.cloudflareinsights.com` in `script-src` and `https://cloudflareinsights.com` in `connect-src` | the `analytics-policy` hook in `astro.config.mjs`; `public/_headers` itself never names them |
+
+The last line of the build log says which kind of build it was: "no analytics"
+or "analytics beacon on every page".
+
+The token is a public identifier, like the Formspree form ID: it is printed in
+every page that carries the beacon. It is kept out of the repository so that
+clones and forks do not report to David's Cloudflare account, not because it is
+a secret. No Cloudflare API credential and no GitHub secret is involved.
+
+### Turning analytics on
+
+These steps are David's (HR-010, human-clicks).
+
+1. In the Cloudflare dashboard, open Web Analytics and add a site with the
+   hostname `pivotrule.com`. No DNS change and no proxying is involved.
+2. Open **Manage site** and look at the JS snippet. Compare it with the tag in
+   `src/layouts/Base.astro`: a `type="module"` script from
+   `https://static.cloudflareinsights.com/beacon.min.js` with a
+   `data-cf-beacon` attribute holding `{"token": "..."}`. If Cloudflare's
+   snippet differs in anything but the token, stop; the template needs to
+   change first. Copy the token value only.
+3. In Railway, open the website's service, then the **Variables** tab. Choose
+   **New Variable**, name it `CLOUDFLARE_ANALYTICS_TOKEN` and paste the token.
+4. Railway holds variable changes as staged changes. Review and deploy them.
+5. Look at the build log of the resulting deployment. Its `verify-dist` line
+   must end "analytics beacon on every page, no problems." If it says "no
+   analytics", the variable did not reach the build: see the note below.
+
+Railway documents that service variables are available to "the build process
+for each service deployment" (docs.railway.com/variables, checked 2027-01-01).
+Its page on Websites does not mention variables, and whether deploying a
+variable change rebuilds a static Website has not been observed for this site.
+If step 4 produces no new build, redeploy the service from its Deployments
+tab, or publish in the usual way with `git push origin main:deploy`.
+
+### Checking that it works
+
+In a browser, on `https://pivotrule.com/about/`, with the developer tools open:
+
+| Where | Expect |
+|---|---|
+| Page | The statement about Cloudflare Web Analytics below the contact form |
+| Network | `beacon.min.js` from `static.cloudflareinsights.com`, status 200 |
+| Network | A `POST` to `https://cloudflareinsights.com/cdn-cgi/rum` with a 2xx status. If none appears at once, turn on "Preserve log", switch tabs or follow a link, and look again |
+| Console | No Content-Security-Policy errors and no CORS error. A CORS error on the `rum` request usually means the hostname in Cloudflare does not match the site's |
+| Application | No cookies for the site. Local Storage holds at most `theme`, which is the site's own light and dark choice |
+
+Then `curl -sI https://pivotrule.com/ | grep -i content-security` should show
+the two Cloudflare origins, and the Cloudflare dashboard should come to show
+page views for the site. How soon has not been observed. An ad blocker or a
+browser's tracking protection may block the beacon; check with those off.
+
+Record what was observed, with the date, in the table at the end of this file.
+
+### Turning analytics off
+
+Remove `CLOUDFLARE_ANALYTICS_TOKEN` from the service's Variables in Railway
+and deploy the staged change, making sure a new build runs. The build log will
+say "no analytics", the beacon and the statement on About will be gone, and the
+policy will again be the one in `public/_headers`. To stop collection at the
+source as well, remove the site in Cloudflare Web Analytics.
+
+### Trying it locally
+
+Copy `.env.example` to `.env`, put any made-up value in it and run
+`npm run build`. Do not use the real token, and do not open the result in a
+browser that can reach Cloudflare: page views would be reported to Cloudflare
+from a machine that is not the site. Delete `.env` afterwards.
+
 ## Unpublished writing
 
 Drafts and editorial notes are kept in a separate private repository and never
@@ -173,7 +268,17 @@ enter this one. The site builds from this repository alone. See D-002 and D-010.
   Content-Security-Policy that allows scripts and styles only from the site's
   own files. That is why `astro.config.mjs` turns off stylesheet inlining and
   syntax highlighting, and why the two scripts live in `public/` and are loaded
-  with a `src` attribute. See D-018.
+  with a `src` attribute. See D-018. The one exception is the optional
+  analytics beacon, which is Cloudflare's script and is allowed only in a build
+  that carries it. See D-037.
+- **The review build runs in its own mode.** `npm run build:review` passes
+  `--mode review` to Astro so that it can never carry analytics. Nothing else
+  depends on it: with no token set, the output of the review build and of the
+  publishing build were compared file by file and are identical (Astro 7.5.3,
+  checked 2027-01-01).
+- **`public/_headers` is not always what is served.** A build with analytics
+  writes a `dist/_headers` with two more origins. When comparing the live
+  headers with the repository, compare with the build's output.
 - **Astro reports an empty Writing collection as a warning in the build log.**
   "The collection "writing" does not exist or is empty" is expected until the
   first article is published. It is a log line, not an analyzer finding.
@@ -248,3 +353,7 @@ extend to the second, third and fourth rows.
 | `www.pivotrule.com` does not redirect to the bare domain; it serves the site | 2026-12-28, requests from outside, before and after a fresh release |
 | After the DNS change, pivotrule.com still has its five email-forwarding MX records and its SPF record | 2026-12-28, queried against 1.1.1.1 and 8.8.8.8 |
 | Current major versions of the CI actions: `actions/checkout` v7, `actions/setup-node` v7 | 2026-12-22, GitHub releases |
+| Cloudflare Web Analytics, manual installation: a `type="module"` script from `static.cloudflareinsights.com/beacon.min.js` with the token in `data-cf-beacon`; measurements are posted to `https://cloudflareinsights.com/cdn-cgi/rum`; the policy needs `script-src static.cloudflareinsights.com` and `connect-src cloudflareinsights.com` | 2027-01-01, developers.cloudflare.com: web-analytics/faq, web-analytics/get-started/web-analytics-spa, web-analytics/data-metrics/data-origin-and-collection, fundamentals/reference/policies-compliances/content-security-policies. The get-started/rum-beacon page returned no body, and the snippet in the dashboard has not been seen |
+| Cloudflare states that the beacon stores nothing in the browser and reads no cookies or other storage, that it does not fingerprint, and that the IP address is discarded at its edge. It does not support an `integrity` attribute for the manual installation, because the script is not versioned | 2027-01-01, developers.cloudflare.com: speed/observatory/rum-beacon, web-analytics/faq; cloudflare.com/web-analytics. Cloudflare's statements, not verified independently |
+| A build with a made-up token: one beacon on each of the 9 pages, under the generated headers no policy violation on any page, a request to `cloudflareinsights.com` allowed and requests to any other origin refused. The same pages under the committed policy: the beacon is refused on every page | 2027-01-01, headless Edge with Cloudflare's hosts made unresolvable, so nothing was sent |
+| Railway makes service variables available to the build of each deployment, and holds variable changes as staged changes to be deployed | 2027-01-01, docs.railway.com/variables. Not yet observed for this Website service |
