@@ -609,3 +609,8 @@ hr.narrow {
   color: var(--muted);
   font-size: 0.9375rem;
 }
+
+/* The analytics statement at the foot of About. */
+.site-note {
+  margin-top: 3rem;
+}

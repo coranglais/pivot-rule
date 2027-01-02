@@ -2,6 +2,7 @@
 import { render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import ContactForm from '../components/ContactForm.astro';
+import { analyticsToken } from '../lib/analytics';
 import { getPage } from '../lib/content';
 import { SITE } from '../site.config';
 
@@ -33,6 +34,19 @@ const showContact = SITE.formspreeId !== '' || import.meta.env.DEV;
           <p>Questions, corrections, and conversation are all welcome.</p>
         </ContactForm>
       </section>
+    )
+  }
+
+  {
+    /* Shown exactly when the beacon is in the page, so a build without
+       analytics never claims to have them. The wording is approved (D-037). */
+  }
+  {
+    analyticsToken && (
+      <p class="fine-print narrow site-note">
+        This site uses Cloudflare Web Analytics to measure readership and page performance in
+        aggregate. The analytics script uses no cookies or persistent visitor identifiers.
+      </p>
     )
   }
 </Base>
