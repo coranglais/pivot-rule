@@ -213,10 +213,12 @@ These steps are David's (HR-010, human-clicks).
 
 Railway documents that service variables are available to "the build process
 for each service deployment" (docs.railway.com/variables, checked 2027-01-01).
-Its page on Websites does not mention variables, and whether deploying a
-variable change rebuilds a static Website has not been observed for this site.
-If step 4 produces no new build, redeploy the service from its Deployments
-tab, or publish in the usual way with `git push origin main:deploy`.
+Its page on Websites does not mention variables, but they do reach the build of
+this static Website: the deployment of 2027-01-02 was built with the beacon.
+Whether deploying a variable change by itself starts a new build has not been
+observed, because that deployment came from a push to `deploy`. If step 4
+produces no new build, redeploy the service from its Deployments tab, or
+publish in the usual way with `git push origin main:deploy`.
 
 ### Checking that it works
 
@@ -356,4 +358,7 @@ extend to the second, third and fourth rows.
 | Cloudflare Web Analytics, manual installation: a `type="module"` script from `static.cloudflareinsights.com/beacon.min.js` with the token in `data-cf-beacon`; measurements are posted to `https://cloudflareinsights.com/cdn-cgi/rum`; the policy needs `script-src static.cloudflareinsights.com` and `connect-src cloudflareinsights.com` | 2027-01-01, developers.cloudflare.com: web-analytics/faq, web-analytics/get-started/web-analytics-spa, web-analytics/data-metrics/data-origin-and-collection, fundamentals/reference/policies-compliances/content-security-policies. The get-started/rum-beacon page returned no body, and the snippet in the dashboard has not been seen |
 | Cloudflare states that the beacon stores nothing in the browser and reads no cookies or other storage, that it does not fingerprint, and that the IP address is discarded at its edge. It does not support an `integrity` attribute for the manual installation, because the script is not versioned | 2027-01-01, developers.cloudflare.com: speed/observatory/rum-beacon, web-analytics/faq; cloudflare.com/web-analytics. Cloudflare's statements, not verified independently |
 | A build with a made-up token: one beacon on each of the 9 pages, under the generated headers no policy violation on any page, a request to `cloudflareinsights.com` allowed and requests to any other origin refused. The same pages under the committed policy: the beacon is refused on every page | 2027-01-01, headless Edge with Cloudflare's hosts made unresolvable, so nothing was sent |
-| Railway makes service variables available to the build of each deployment, and holds variable changes as staged changes to be deployed | 2027-01-01, docs.railway.com/variables. Not yet observed for this Website service |
+| Railway makes service variables available to the build of each deployment, and holds variable changes as staged changes to be deployed | 2027-01-01, docs.railway.com/variables |
+| Railway passes `CLOUDFLARE_ANALYTICS_TOKEN` to the build of this static Website: the build log of the release from commit `f068b42` ends "verify-dist: 9 pages checked, analytics beacon on every page, no problems." | 2027-01-02, Railway build log supplied by David |
+| Live site with analytics on: one beacon tag on each of the eight pages and on the 404 page, with a 32-character token and no other script from another site; the served policy is `public/_headers` plus the two Cloudflare origins, on `pivotrule.com` and `www.pivotrule.com` alike; the other three headers unchanged; About carries the statement; `beacon.min.js` answers 200 | 2027-01-02, read-only requests to the live site. No page script was run, so nothing was reported to Cloudflare by this check |
+| Still to be observed in a browser: the `POST` to `cloudflareinsights.com/cdn-cgi/rum` succeeds, the console shows no policy or CORS error, and page views appear in Cloudflare's dashboard. Also whether the dashboard's snippet matches the tag in `src/layouts/Base.astro` | Open as of 2027-01-02 |
