@@ -8,11 +8,17 @@
 //   4. Every sitemap entry and every internal link points at a file that exists.
 //   5. No page carries inline script or style, which the Content-Security-Policy
 //      in public/_headers would block.
+//   6. Analytics are all there or not there at all (D-037): the only script from
+//      another site is the Cloudflare beacon, it is on every page once or on
+//      none, the policy in dist/_headers allows Cloudflare's two origins
+//      exactly when it is present, About says so exactly when it is present,
+//      and a review build never carries it.
 //
 // Usage: node scripts/verify-dist.mjs [--allow-provisional]
 
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
+import { BEACON_ORIGIN, BEACON_SRC, REPORT_ORIGIN } from '../src/analytics.config.mjs';
 
 const DIST = 'dist';
 const allowProvisional = process.argv.includes('--allow-provisional');
@@ -119,6 +125,72 @@ for (const file of pages) {
   if (/\sstyle="/.test(html)) failures.push(`${web(file)} has an inline style attribute.`);
 }
 
+// 6. Analytics.
+const beaconCounts = new Map();
+for (const file of pages) {
+  const html = readFileSync(file, 'utf8');
+  let beacons = 0;
+  for (const [tag, src] of html.matchAll(/<script\b[^>]*\ssrc="([^"]*)"[^>]*>/g)) {
+    if (src.startsWith('/') && !src.startsWith('//')) continue;
+    if (src !== BEACON_SRC) {
+      failures.push(`${web(file)} loads a script from another site: ${src}`);
+    } else if (!/\sdata-cf-beacon="\{&quot;token&quot;:&quot;[^"&\s]+&quot;\}"/.test(tag)) {
+      failures.push(`${web(file)} has an analytics beacon without a usable token.`);
+    } else {
+      beacons += 1;
+    }
+  }
+  // Any other mention of the beacon's address means it got into the page some
+  // way this check does not understand.
+  if (html.split(BEACON_ORIGIN).length - 1 !== beacons) {
+    failures.push(`${web(file)} mentions ${BEACON_ORIGIN} outside a well-formed beacon tag.`);
+  }
+  if (beacons > 1) failures.push(`${web(file)} has ${beacons} analytics beacons; one is the limit.`);
+  beaconCounts.set(file, beacons);
+}
+const withBeacon = pages.filter((file) => beaconCounts.get(file) > 0);
+const hasAnalytics = withBeacon.length > 0;
+if (hasAnalytics && withBeacon.length !== pages.length) {
+  const missing = pages.filter((file) => !withBeacon.includes(file)).map((file) => `    ${web(file)}`);
+  failures.push(`The analytics beacon is on some pages and not on others. Without it:\n${missing.join('\n')}`);
+}
+if (hasAnalytics && allowProvisional) {
+  failures.push('A review build carries the analytics beacon. Only a publishing build may.');
+}
+
+// The policy that will be served. Without analytics it is public/_headers,
+// byte for byte. With analytics it is that file with the two origins added,
+// and nothing else.
+const servedHeaders = existsSync(join(DIST, '_headers')) ? readFileSync(join(DIST, '_headers'), 'utf8') : '';
+const committedHeaders = readFileSync('public/_headers', 'utf8');
+if (/cloudflare/i.test(committedHeaders)) {
+  failures.push('public/_headers names Cloudflare. The analytics origins are added by the build, only when needed.');
+}
+const expectedHeaders = hasAnalytics
+  ? committedHeaders
+      .replace("script-src 'self';", `script-src 'self' ${BEACON_ORIGIN};`)
+      .replace('connect-src https://formspree.io;', `connect-src https://formspree.io ${REPORT_ORIGIN};`)
+  : committedHeaders;
+if (hasAnalytics && expectedHeaders.split('cloudflareinsights.com').length - 1 !== 2) {
+  failures.push('public/_headers has changed shape, so the analytics origins cannot be checked. Update this check with it.');
+} else if (servedHeaders !== expectedHeaders) {
+  failures.push(
+    hasAnalytics
+      ? 'Pages carry the analytics beacon, but dist/_headers is not public/_headers plus exactly the two analytics origins.'
+      : 'No page carries the analytics beacon, but dist/_headers differs from public/_headers.',
+  );
+}
+
+// The statement on About appears exactly when the beacon does.
+const aboutFile = join(DIST, 'about', 'index.html');
+const aboutSaysSo = existsSync(aboutFile) && readFileSync(aboutFile, 'utf8').includes('Cloudflare Web Analytics');
+if (hasAnalytics && !aboutSaysSo) failures.push('Pages carry the analytics beacon, but About does not say so.');
+if (!hasAnalytics && aboutSaysSo) failures.push('About says the site uses analytics, but no page carries the beacon.');
+
+// Said on every run, so a deployment's build log shows which it was. The token
+// is never printed.
+const analyticsSummary = hasAnalytics ? 'analytics beacon on every page' : 'no analytics';
+
 for (const note of notes) console.warn(`verify-dist: note: ${note}`);
 
 if (failures.length > 0) {
@@ -127,4 +199,4 @@ if (failures.length > 0) {
   process.exit(1);
 }
 
-console.log(`verify-dist: ${pages.length} pages checked, no problems.`);
+console.log(`verify-dist: ${pages.length} pages checked, ${analyticsSummary}, no problems.`);
