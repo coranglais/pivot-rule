@@ -44,6 +44,7 @@ all rights reserved, and are not covered by the MIT License.
 | Logo | Files | Notes |
 |---|---|---|
 | Musician Genealogy Project | `mgp-logo-light.svg`, `mgp-logo-dark.svg` | Copied unchanged from that project's brand assets, including the content-credentials metadata embedded in each file. The letterforms are outlined from Archivo and the clef from Noto Music, both under the SIL Open Font License. |
+| Cuando | `cuando-icon-purple-v2.png` | The app's launcher icon, copied unchanged from that project's icon assets. One file serves both the light and dark themes. |
 
 Any logo or screenshot that belongs to someone else will be listed here when it
 is added.
