@@ -6,6 +6,8 @@ import '../styles/global.css';
 
 import Masthead from '../components/Masthead.astro';
 import Footer from '../components/Footer.astro';
+import { BEACON_SRC } from '../analytics.config.mjs';
+import { analyticsToken } from '../lib/analytics';
 import { getArticles } from '../lib/content';
 import { SITE } from '../site.config';
 
@@ -72,5 +74,20 @@ const socialImage = new URL(SITE.socialImage.path, Astro.site);
       </main>
       <Footer hasWriting={hasWriting} />
     </div>
+    {
+      /* Cloudflare Web Analytics, only when a token was supplied to a publishing
+         build. The tag is the manual installation from Cloudflare's
+         documentation: an external module script before the end of the body. */
+    }
+    {
+      analyticsToken && (
+        <script
+          is:inline
+          type="module"
+          src={BEACON_SRC}
+          data-cf-beacon={JSON.stringify({ token: analyticsToken })}
+        />
+      )
+    }
   </body>
 </html>
